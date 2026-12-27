@@ -7,10 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.16] - 2026-12-27
+
 ### Changed
 
 - The app is now called **BlackSwanDev rClone** and the project lives at `blackswandevcom/rclone`. Your jobs, accounts and settings are kept: the data folder, bundle identifier and Keychain service did not change.
 - The Homebrew taps are now `blackswandevcom/gui` and `blackswandevcom/cli`.
+- Updating from beta.15 or earlier: quit the old app, install this version from the DMG, then delete "PigmentDev rClone" from Applications. The built-in updater of older versions doesn't find this release because the project moved.
 
 ## [1.0.0-beta.15] - 2026-12-19
 

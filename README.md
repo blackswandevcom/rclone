@@ -18,7 +18,7 @@
   <a href="https://pigment.dev/products/rclone/"><b>Website</b></a> ·
   <a href="https://pigment.dev/docs/rclone/">Documentation</a> ·
   <a href="https://pigment.dev/kb-topic/rclone/">Help and FAQs</a> ·
-  <a href="https://github.com/blackswandevcom/rclone/releases/latest/download/PigmentDev-rClone.dmg">Download for Mac</a>
+  <a href="https://github.com/blackswandevcom/rclone/releases/latest/download/BlackSwanDev-rClone.dmg">Download for Mac</a>
 </p>
 
 <p align="center">
@@ -35,12 +35,12 @@ Features, screenshots, documentation and FAQs are on the **[product page](https:
 brew install --cask blackswandevcom/gui/rclone
 ```
 
-Or download the [DMG](https://github.com/blackswandevcom/rclone/releases/latest/download/PigmentDev-rClone.dmg). The CLI and daemon alone (macOS, Linux): `brew install blackswandevcom/cli/pdrclone`. Linux and Windows archives are on the [Releases](https://github.com/blackswandevcom/rclone/releases/latest) page.
+Or download the [DMG](https://github.com/blackswandevcom/rclone/releases/latest/download/BlackSwanDev-rClone.dmg). The CLI and daemon alone (macOS, Linux): `brew install blackswandevcom/cli/pdrclone`. Linux and Windows archives are on the [Releases](https://github.com/blackswandevcom/rclone/releases/latest) page.
 
 The app is not signed with an Apple Developer ID yet. If macOS says it can't be opened, run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/PigmentDev rClone.app"
+xattr -dr com.apple.quarantine "/Applications/BlackSwanDev rClone.app"
 ```
 
 ## Build from source
