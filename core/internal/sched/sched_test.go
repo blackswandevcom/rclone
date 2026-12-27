@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 func local(s string) time.Time {

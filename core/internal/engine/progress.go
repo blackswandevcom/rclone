@@ -8,7 +8,7 @@ import (
 	"github.com/rclone/rclone/fs/accounting"
 	"github.com/rclone/rclone/fs/rc"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // ProgressInterval is the progress sampling period (4 Hz).

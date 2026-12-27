@@ -12,9 +12,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/pigment-dev/rclone/core/internal/client"
-	"github.com/pigment-dev/rclone/core/internal/paths"
-	"github.com/pigment-dev/rclone/core/internal/version"
+	"github.com/blackswandevcom/rclone/core/internal/client"
+	"github.com/blackswandevcom/rclone/core/internal/paths"
+	"github.com/blackswandevcom/rclone/core/internal/version"
 )
 
 type globals struct {
@@ -28,7 +28,7 @@ var g globals
 func main() {
 	root := &cobra.Command{
 		Use:           "pdrclone",
-		Short:         "Control the PigmentDev rClone sync daemon",
+		Short:         "Control the BlackSwanDev rClone sync daemon",
 		Version:       version.Version,
 		SilenceUsage:  true,
 		SilenceErrors: true,

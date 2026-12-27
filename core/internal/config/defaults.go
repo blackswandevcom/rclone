@@ -9,9 +9,9 @@ import (
 	"reflect"
 	"slices"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/sched"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/sched"
 )
 
 // DefaultSettings returns factory settings.

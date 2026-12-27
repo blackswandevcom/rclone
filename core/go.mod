@@ -1,4 +1,4 @@
-module github.com/pigment-dev/rclone/core
+module github.com/blackswandevcom/rclone/core
 
 go 1.27.3
 

@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // JobRuntime is daemon-private per-job state that survives restarts.

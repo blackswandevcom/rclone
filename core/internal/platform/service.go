@@ -51,7 +51,7 @@ var plistTmpl = template.Must(template.New("plist").Parse(`<?xml version="1.0" e
 // SystemdUnit renders the systemd user unit.
 func SystemdUnit(program string) string {
 	return fmt.Sprintf(`[Unit]
-Description=PigmentDev rClone sync daemon
+Description=BlackSwanDev rClone sync daemon
 Documentation=https://pigment.dev/docs/rclone/
 After=network-online.target
 

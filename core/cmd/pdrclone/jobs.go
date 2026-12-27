@@ -9,7 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 func statusCmd() *cobra.Command {

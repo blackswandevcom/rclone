@@ -13,10 +13,10 @@ import (
 
 	"github.com/rclone/rclone/fs"
 
-	"github.com/pigment-dev/rclone/core/internal/accounts"
-	"github.com/pigment-dev/rclone/core/internal/engine"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/policy"
+	"github.com/blackswandevcom/rclone/core/internal/accounts"
+	"github.com/blackswandevcom/rclone/core/internal/engine"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/policy"
 )
 
 // Engine simulates syncs with smoothly changing progress.

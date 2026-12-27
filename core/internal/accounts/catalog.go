@@ -9,7 +9,7 @@ import (
 
 	"github.com/rclone/rclone/fs"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 type shipped struct {

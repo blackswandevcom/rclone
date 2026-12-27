@@ -32,7 +32,7 @@ struct SettingsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            if embedded { PageHeader(title: "Settings", subtitle: "Make PigmentDev rClone work the way you do.") }
+            if embedded { PageHeader(title: "Settings", subtitle: "Make BlackSwanDev rClone work the way you do.") }
             tabBar
             Group {
                 switch tab {
@@ -138,7 +138,7 @@ struct GeneralSettings: View {
         @Bindable var prefs = prefs
         VStack(alignment: .leading, spacing: 18) {
             SettingsGroup(title: "Startup") {
-                Toggle("Open PigmentDev rClone at login", isOn: Binding(get: { loginItem }, set: { on in
+                Toggle("Open BlackSwanDev rClone at login", isOn: Binding(get: { loginItem }, set: { on in
                     do { try LoginItem.set(on); loginItem = LoginItem.isEnabled; loginError = nil } catch { loginError = error.localizedDescription; loginItem = LoginItem.isEnabled }
                 }))
                 if let loginError { Text(loginError).font(PDFont.text(11.5)).foregroundStyle(Brand.red) }
@@ -173,7 +173,7 @@ struct GeneralSettings: View {
                 Text(surfaceStyle == "glass" ? "Glass shows your desktop through a blur. Move the slider to make it clearer or more frosted." : "Flat uses solid light or dark colours, following the Theme above.")
                     .font(PDFont.text(11.5)).foregroundStyle(Theme.textMuted)
             }
-            SettingsGroup(title: "Updates", footer: "Updates are downloaded from GitHub Releases and verified with PigmentDev's signing key. No telemetry, ever.") {
+            SettingsGroup(title: "Updates", footer: "Updates are downloaded from GitHub Releases and verified with BlackSwanDev's signing key. No telemetry, ever.") {
                 Toggle("Check for updates automatically", isOn: $prefs.autoCheckUpdates)
                 Picker("Channel", selection: $prefs.updateChannel) {
                     Text("Stable").tag("stable"); Text("Beta").tag("beta")
@@ -446,7 +446,7 @@ struct NotificationSettings: View {
         VStack(alignment: .leading, spacing: 18) {
             if perms.notifications != .granted {
                 HStack {
-                    Label("Notifications are off for PigmentDev rClone.", systemImage: "bell.slash").foregroundStyle(Theme.textSecondary)
+                    Label("Notifications are off for BlackSwanDev rClone.", systemImage: "bell.slash").foregroundStyle(Theme.textSecondary)
                     Spacer()
                     Button("Allow notifications") { perms.requestNotifications() }.pdSecondary(large: false)
                 }
@@ -600,7 +600,7 @@ struct AdvancedSettings: View {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url, let data = try? Data(contentsOf: url),
-              let bundle = try? JSONDecoder().decode(ConfigBundle.self, from: data) else { message = L("That file isn't a PigmentDev rClone export."); return }
+              let bundle = try? JSONDecoder().decode(ConfigBundle.self, from: data) else { message = L("That file isn't a BlackSwanDev rClone export."); return }
         Task {
             guard let client = model.client else { return }
             if (try? await client.send("config.import", bundle, timeout: 60)) != nil {
@@ -625,7 +625,7 @@ struct AboutSettings: View {
             HStack(spacing: 18) {
                 BrandMark(size: 72)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("PigmentDev rClone").font(PDFont.display(26, .black)).foregroundStyle(Theme.text)
+                    Text("BlackSwanDev rClone").font(PDFont.display(26, .black)).foregroundStyle(Theme.text)
                     Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"))")
                         .font(PDFont.text(13)).foregroundStyle(Theme.textSecondary)
                     if let h = model.hello { Text("pdrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion) · \(h.os)/\(h.arch)").font(PDFont.mono(11, .medium)).foregroundStyle(Theme.textMuted) }
@@ -634,14 +634,14 @@ struct AboutSettings: View {
             .padding(22).frame(maxWidth: .infinity, alignment: .leading).pdGlass(radius: Theme.cardRadius)
             SettingsGroup(title: "Links") {
                 HStack(spacing: 10) {
-                    link("GitHub", "https://github.com/pigment-dev/rclone")
+                    link("GitHub", "https://github.com/blackswandevcom/rclone")
                     link("Website", "https://pigment.dev/products/rclone/")
-                    link("Report an issue", "https://github.com/pigment-dev/rclone/issues/new/choose")
+                    link("Report an issue", "https://github.com/blackswandevcom/rclone/issues/new/choose")
                     link("Help", "https://pigment.dev/docs/rclone/")
                 }
             }
             SettingsGroup(title: "Licenses") {
-                license("PigmentDev rClone", "MIT License · © 2026 PigmentDev")
+                license("BlackSwanDev rClone", "MIT License · © 2026 BlackSwanDev")
                 license("rclone", "MIT License · © Nick Craig-Wood and contributors — the sync engine inside pdrcloned")
                 license("Red Hat Display, Text & Mono", "SIL Open Font License 1.1 · © Red Hat, Inc.")
                 Text("Free and open source. No telemetry, no accounts, no ads.").font(PDFont.text(12)).foregroundStyle(Theme.textMuted)

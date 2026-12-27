@@ -1,6 +1,6 @@
 [Unit]
-Description=PigmentDev rClone sync daemon
-Documentation=https://github.com/pigment-dev/rclone
+Description=BlackSwanDev rClone sync daemon
+Documentation=https://github.com/blackswandevcom/rclone
 After=network-online.target
 
 [Service]

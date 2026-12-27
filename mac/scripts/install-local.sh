@@ -4,7 +4,7 @@
 # only show the installed app (the .zip and .dmg stay).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-APP_NAME="PigmentDev rClone.app"
+APP_NAME="BlackSwanDev rClone.app"
 DEST="/Applications/$APP_NAME"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
@@ -12,11 +12,12 @@ LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchSe
 
 osascript -e 'quit app id "com.pigmentdev.rclone"' >/dev/null 2>&1 || true
 sleep 1
+pkill -x BlackSwanDevRClone 2>/dev/null || true
 pkill -x PigmentDevRClone 2>/dev/null || true
 pkill -x pdrcloned 2>/dev/null || true
-for _ in $(seq 1 20); do pgrep -x pdrcloned >/dev/null || pgrep -x PigmentDevRClone >/dev/null || break; sleep 0.5; done
+for _ in $(seq 1 20); do pgrep -x pdrcloned >/dev/null || pgrep -x BlackSwanDevRClone >/dev/null || break; sleep 0.5; done
 
-rm -rf "$DEST"
+rm -rf "$DEST" "/Applications/PigmentDev rClone.app" # the app's name before beta.16
 ditto "dist/$APP_NAME" "$DEST"
 # A daemon respawned during the copy would keep running the old binary.
 pkill -x pdrcloned 2>/dev/null || true

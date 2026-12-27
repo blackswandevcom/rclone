@@ -20,8 +20,8 @@ import (
 	"github.com/rclone/rclone/fs/operations"
 	"github.com/rclone/rclone/fs/walk"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // fsFor returns the fs string: remote "" means the local filesystem.

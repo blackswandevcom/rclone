@@ -1,8 +1,8 @@
-# PigmentDev rClone brand
+# BlackSwanDev rClone brand
 
-The logo, app icon and colours for PigmentDev rClone. Everything here is built from one script, so change the numbers there rather than editing the SVGs by hand.
+The logo, app icon and colours for BlackSwanDev rClone. Everything here is built from one script, so change the numbers there rather than editing the SVGs by hand.
 
-![PigmentDev rClone logo](png/logo-horizontal-1600.png)
+![BlackSwanDev rClone logo](png/logo-horizontal-1600.png)
 
 ## The mark
 
@@ -10,7 +10,7 @@ A lowercase **r** drawn as a sync ring. The stem rises, turns over the top of th
 
 - **Body** (stem and arcs): Ink `#0B0B0B` on light grounds, Paper `#F3F4F5` on dark grounds.
 - **Arrowheads**: always Orange `#EB5E28`, on any ground.
-- Flat colour only. No gradients, glows, outlines or shadows (the Pigment Dev style guide rules these out). On macOS 26 the system adds Liquid Glass depth to the app icon by itself.
+- Flat colour only. No gradients, glows, outlines or shadows (the BlackSwanDev style guide rules these out). On macOS 26 the system adds Liquid Glass depth to the app icon by itself.
 
 ## Files
 
@@ -39,9 +39,9 @@ Generated elsewhere in the repo by the same tools:
 
 ## Wordmark
 
-**PigmentDev** in Red Hat Text 500, then **rClone** in Red Hat Display 900 with the **r** in Orange. One line, never stacked. On dark grounds the text turns Paper and the r stays Orange.
+**BlackSwanDev** in Red Hat Text 500, then **rClone** in Red Hat Display 900 with the **r** in Orange. One line, never stacked. On dark grounds the text turns Paper and the r stays Orange.
 
-Write the name as **PigmentDev rClone** in running text: one word for PigmentDev, a lowercase r and a capital C in rClone.
+Write the name as **BlackSwanDev rClone** in running text: one word for BlackSwanDev, a lowercase r and a capital C in rClone.
 
 ## Clear space and size
 

@@ -34,11 +34,11 @@ public struct MenuIconState: Equatable, Sendable {
     }
 
     public var accessibilityLabel: String {
-        if offline { return L("PigmentDev rClone — sync service offline") }
-        if paused { return L("PigmentDev rClone — paused") }
-        if running { return L("PigmentDev rClone — syncing") + (percent.map { " " + Fmt.percent($0) } ?? "") }
-        if attention { return L("PigmentDev rClone — needs attention") }
-        return L("PigmentDev rClone — up to date")
+        if offline { return L("BlackSwanDev rClone — sync service offline") }
+        if paused { return L("BlackSwanDev rClone — paused") }
+        if running { return L("BlackSwanDev rClone — syncing") + (percent.map { " " + Fmt.percent($0) } ?? "") }
+        if attention { return L("BlackSwanDev rClone — needs attention") }
+        return L("BlackSwanDev rClone — up to date")
     }
 }
 

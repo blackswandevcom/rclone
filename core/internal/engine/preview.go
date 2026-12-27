@@ -14,8 +14,8 @@ import (
 	"github.com/rclone/rclone/fs/march"
 	"github.com/rclone/rclone/fs/operations"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // SampleSize caps each preview sample list.

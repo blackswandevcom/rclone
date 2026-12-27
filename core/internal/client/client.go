@@ -11,9 +11,9 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/pigment-dev/rclone/core/internal/api"
-	"github.com/pigment-dev/rclone/core/internal/ipc"
-	"github.com/pigment-dev/rclone/core/internal/version"
+	"github.com/blackswandevcom/rclone/core/internal/api"
+	"github.com/blackswandevcom/rclone/core/internal/ipc"
+	"github.com/blackswandevcom/rclone/core/internal/version"
 )
 
 // Notification is a server push.

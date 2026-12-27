@@ -59,12 +59,12 @@ final class AppEnvironment {
 }
 
 @main
-struct PigmentDevRCloneApp: App {
+struct BlackSwanDevRCloneApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     private let env = AppEnvironment.shared
 
     var body: some Scene {
-        Window("PigmentDev rClone", id: "main") {
+        Window("BlackSwanDev rClone", id: "main") {
             MainWindow()
                 .environment(env.model)
                 .environment(env.prefs)

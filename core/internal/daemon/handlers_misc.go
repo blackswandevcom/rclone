@@ -10,13 +10,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/pigment-dev/rclone/core/internal/api"
-	"github.com/pigment-dev/rclone/core/internal/config"
-	"github.com/pigment-dev/rclone/core/internal/diag"
-	"github.com/pigment-dev/rclone/core/internal/engine"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/store"
-	"github.com/pigment-dev/rclone/core/internal/version"
+	"github.com/blackswandevcom/rclone/core/internal/api"
+	"github.com/blackswandevcom/rclone/core/internal/config"
+	"github.com/blackswandevcom/rclone/core/internal/diag"
+	"github.com/blackswandevcom/rclone/core/internal/engine"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/store"
+	"github.com/blackswandevcom/rclone/core/internal/version"
 )
 
 func (d *Daemon) remoteFor(accountID *string) (string, error) {

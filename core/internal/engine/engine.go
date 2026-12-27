@@ -7,9 +7,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/policy"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/policy"
 )
 
 // RunSpec is everything needed to execute one run of a job.

@@ -15,8 +15,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/platform"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/platform"
 )
 
 func accountCmd() *cobra.Command {

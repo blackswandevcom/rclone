@@ -11,7 +11,7 @@ import (
 
 	"github.com/rclone/rclone/fs/config"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // whoAmI lists, per OAuth backend, the endpoint that names the signed-in

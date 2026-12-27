@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/ipc"
+	"github.com/blackswandevcom/rclone/core/internal/ipc"
 )
 
 func startServer(t *testing.T) (*Server, string) {

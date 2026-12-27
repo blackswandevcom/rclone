@@ -7,11 +7,11 @@
 	<key>CFBundleLocalizations</key>
 	<array><string>en</string><string>fa</string></array>
 	<key>CFBundleDisplayName</key>
-	<string>PigmentDev rClone</string>
+	<string>BlackSwanDev rClone</string>
 	<key>CFBundleName</key>
-	<string>PigmentDev rClone</string>
+	<string>BlackSwanDev rClone</string>
 	<key>CFBundleExecutable</key>
-	<string>PigmentDevRClone</string>
+	<string>BlackSwanDevRClone</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.pigmentdev.rclone</string>
 	<key>CFBundleIconFile</key>
@@ -37,13 +37,13 @@
 	<key>NSSupportsAutomaticTermination</key>
 	<false/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 PigmentDev · MIT License · Powered by rclone</string>
+	<string>© 2026 BlackSwanDev · MIT License · Powered by rclone</string>
 	<key>NSLocationUsageDescription</key>
-	<string>PigmentDev rClone reads the name of your Wi-Fi network so sync rules like “only on Home Wi-Fi” work. macOS treats Wi-Fi names as location data. Your location is never read or stored.</string>
+	<string>BlackSwanDev rClone reads the name of your Wi-Fi network so sync rules like “only on Home Wi-Fi” work. macOS treats Wi-Fi names as location data. Your location is never read or stored.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>PigmentDev rClone reads the name of your Wi-Fi network so sync rules like “only on Home Wi-Fi” work. macOS treats Wi-Fi names as location data. Your location is never read or stored.</string>
+	<string>BlackSwanDev rClone reads the name of your Wi-Fi network so sync rules like “only on Home Wi-Fi” work. macOS treats Wi-Fi names as location data. Your location is never read or stored.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>PigmentDev rClone reads the name of your Wi-Fi network in the background so sync rules like “only on Home Wi-Fi” keep working. Your location is never read or stored.</string>
+	<string>BlackSwanDev rClone reads the name of your Wi-Fi network in the background so sync rules like “only on Home Wi-Fi” keep working. Your location is never read or stored.</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

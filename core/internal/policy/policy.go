@@ -7,7 +7,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // Evaluate returns ("", true) when job may run, or a human reason why it

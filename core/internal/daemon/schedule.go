@@ -5,11 +5,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/policy"
-	"github.com/pigment-dev/rclone/core/internal/sched"
-	"github.com/pigment-dev/rclone/core/internal/watch"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/policy"
+	"github.com/blackswandevcom/rclone/core/internal/sched"
+	"github.com/blackswandevcom/rclone/core/internal/watch"
 )
 
 // ReconcileEvery is the periodic full run for on-change upload jobs whose

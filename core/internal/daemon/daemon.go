@@ -13,17 +13,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/accounts"
-	"github.com/pigment-dev/rclone/core/internal/api"
-	"github.com/pigment-dev/rclone/core/internal/config"
-	"github.com/pigment-dev/rclone/core/internal/engine"
-	"github.com/pigment-dev/rclone/core/internal/ipc"
-	"github.com/pigment-dev/rclone/core/internal/keyring"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/paths"
-	"github.com/pigment-dev/rclone/core/internal/platform"
-	"github.com/pigment-dev/rclone/core/internal/store"
-	"github.com/pigment-dev/rclone/core/internal/watch"
+	"github.com/blackswandevcom/rclone/core/internal/accounts"
+	"github.com/blackswandevcom/rclone/core/internal/api"
+	"github.com/blackswandevcom/rclone/core/internal/config"
+	"github.com/blackswandevcom/rclone/core/internal/engine"
+	"github.com/blackswandevcom/rclone/core/internal/ipc"
+	"github.com/blackswandevcom/rclone/core/internal/keyring"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/paths"
+	"github.com/blackswandevcom/rclone/core/internal/platform"
+	"github.com/blackswandevcom/rclone/core/internal/store"
+	"github.com/blackswandevcom/rclone/core/internal/watch"
 )
 
 // MaxConcurrentRuns limits simultaneous runs across jobs.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds every PigmentDev rClone logo file from one set of numbers.
+"""Builds every BlackSwanDev rClone logo file from one set of numbers.
 
 Run from anywhere:  python3 brand/tools/build_brand.py
 Needs: python3 with fonttools + uharfbuzz (pip3 install fonttools uharfbuzz).
@@ -134,7 +134,7 @@ def write(rel, data):
     print("wrote", rel)
 
 
-def mark_svg(body, accent, bg=None, small=False, title="PigmentDev rClone"):
+def mark_svg(body, accent, bg=None, small=False, title="BlackSwanDev rClone"):
     pad = 6
     x0, y0, x1, y1 = MB
     w, h = x1 - x0, y1 - y0
@@ -161,7 +161,7 @@ def horizontal_svg(body, accent):
     mx = 0
     g = f'<g transform="translate({mx - x0 * s:.2f} {my - y0 * s:.2f}) scale({s:.4f})">{mark_group(body, accent)}</g>'
     tx = (x1 - x0) * s + size * 0.36
-    p1, w1 = text_path("PigmentDev", "RedHatText", 500, size, tx, base, tracking=-0.01)
+    p1, w1 = text_path("BlackSwanDev", "RedHatText", 500, size, tx, base, tracking=-0.01)
     gap = size * 0.24
     p2, w2 = text_path("rClone", "RedHatDisplay", 900, size, tx + w1 + gap, base, tracking=-0.02)
     paths = "".join(f'<path d="{d}" fill="{body}"/>' for _, d in p1 if d)
@@ -174,7 +174,7 @@ def horizontal_svg(body, accent):
     vb = f"-4 {top:.2f} {total_w + 4:.2f} {bottom - top:.2f}"
     W = total_w + 4
     H = bottom - top
-    return svg(round(W * 2), round(H * 2), vb, g + paths, "PigmentDev rClone")
+    return svg(round(W * 2), round(H * 2), vb, g + paths, "BlackSwanDev rClone")
 
 
 def squircle(x, y, size, n=5.0, steps=256):
@@ -201,7 +201,7 @@ def app_icon_svg():
     oy = 512 - target / 2 - y0 * s
     g = f'<g transform="translate({ox:.2f} {oy:.2f}) scale({s:.4f})">{mark_group(PAPER, ORANGE)}</g>'
     inner = f'<path d="{body}" fill="{INK}"/>' + g
-    return svg(1024, 1024, "0 0 1024 1024", inner, "PigmentDev rClone app icon")
+    return svg(1024, 1024, "0 0 1024 1024", inner, "BlackSwanDev rClone app icon")
 
 
 def menubar_svg(state="idle"):
@@ -224,7 +224,7 @@ def menubar_svg(state="idle"):
             inner += '<circle cx="14" cy="14" r="3.4" fill="#000"/>'
         else:  # paused
             inner += '<rect x="11.6" y="10.8" width="1.8" height="6.4" rx=".5" fill="#000"/><rect x="14.6" y="10.8" width="1.8" height="6.4" rx=".5" fill="#000"/>'
-    return svg(18, 18, "0 0 18 18", inner, f"PigmentDev rClone menu bar {state}")
+    return svg(18, 18, "0 0 18 18", inner, f"BlackSwanDev rClone menu bar {state}")
 
 
 def favicon_svg():
@@ -238,7 +238,7 @@ def favicon_svg():
     inner = ('<style>.b{stroke:#0B0B0B}@media (prefers-color-scheme:dark){.b{stroke:#F3F4F5}}</style>'
              f'<path class="b" d="{a}" fill="none" stroke-width="{SW}"/><path d="{head(A1)}" fill="{ORANGE}"/>'
              f'<path class="b" d="{b}" fill="none" stroke-width="{SW}"/><path d="{head(B1)}" fill="{ORANGE}"/>')
-    return svg(32, 32, f"{ox:.2f} {oy:.2f} {side:.2f} {side:.2f}", inner, "PigmentDev rClone")
+    return svg(32, 32, f"{ox:.2f} {oy:.2f} {side:.2f} {side:.2f}", inner, "BlackSwanDev rClone")
 
 
 def touch_icon_svg():
@@ -249,7 +249,7 @@ def touch_icon_svg():
     ox = 90 - mw / 2 - x0 * s + 1
     oy = 90 - target / 2 - y0 * s
     g = f'<g transform="translate({ox:.2f} {oy:.2f}) scale({s:.4f})">{mark_group(PAPER, ORANGE)}</g>'
-    return svg(180, 180, "0 0 180 180", f'<rect width="180" height="180" fill="{INK}"/>' + g, "PigmentDev rClone")
+    return svg(180, 180, "0 0 180 180", f'<rect width="180" height="180" fill="{INK}"/>' + g, "BlackSwanDev rClone")
 
 
 def icon_composer_layers():

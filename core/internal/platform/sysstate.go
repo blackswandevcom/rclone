@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // detectInterval is how often Linux self-detection re-reads /proc and /sys.

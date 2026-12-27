@@ -229,7 +229,7 @@ struct Page<Content: View>: View {
     }
 }
 
-/// The PigmentDev rClone logo in the window's title bar, fixed above every page.
+/// The BlackSwanDev rClone logo in the window's title bar, fixed above every page.
 struct HeaderLogo: ToolbarContent {
     var body: some ToolbarContent {
         if #available(macOS 26, *) {
@@ -250,11 +250,11 @@ struct BrandLogoImage: View {
             Image(nsImage: image).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
                 .frame(height: height)
                 .padding(.leading, 14)
-                .accessibilityLabel("PigmentDev rClone")
+                .accessibilityLabel("BlackSwanDev rClone")
         } else {
             HStack(spacing: 6) {
                 BrandMark(size: height)
-                Text("PigmentDev rClone").font(PDFont.display(14, .black)).foregroundStyle(Theme.text)
+                Text("BlackSwanDev rClone").font(PDFont.display(14, .black)).foregroundStyle(Theme.text)
             }
         }
     }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds "dist/PigmentDev rClone.app" (+ zip, optional .sig, DMG) from the SwiftPM package.
+# Builds "dist/BlackSwanDev rClone.app" (+ zip, optional .sig, DMG) from the SwiftPM package.
 #   UNIVERSAL=1        build arm64 + x86_64 (app via SwiftPM, daemon via go + lipo)
 #   SIGN_IDENTITY=...  code-signing identity (default: ad-hoc "-")
 #   NO_DMG=1           skip the DMG
@@ -9,8 +9,8 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$ROOT/.." && pwd)"
-APP_NAME="PigmentDev rClone"
-EXE="PigmentDevRClone"
+APP_NAME="BlackSwanDev rClone"
+EXE="BlackSwanDevRClone"
 DIST="$ROOT/dist"
 APP="$DIST/$APP_NAME.app"
 CONFIG="${CONFIG:-release}"
@@ -65,7 +65,7 @@ rm -rf "$ICON_TMP"
 if [ "${NO_DAEMON:-0}" != "1" ]; then
     if command -v go >/dev/null 2>&1 && [ -d "$REPO/core/cmd/pdrcloned" ] && ls "$REPO/core/cmd/pdrcloned"/*.go >/dev/null 2>&1; then
         GO_TMP="$(mktemp -d)"
-        GO_LDFLAGS="-s -w -X github.com/pigment-dev/rclone/core/internal/version.Version=${V:-0.0.0}"
+        GO_LDFLAGS="-s -w -X github.com/blackswandevcom/rclone/core/internal/version.Version=${V:-0.0.0}"
         for bin in pdrcloned pdrclone; do
             OUTS=()
             ok=1
@@ -105,11 +105,11 @@ fi
 if [ -f "$APP/Contents/MacOS/pdrclone" ]; then
     codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.cli --sign "$SIGN" "$APP/Contents/MacOS/pdrclone"
 fi
-codesign --force --options runtime --timestamp=none --entitlements Resources/PigmentDevRClone.entitlements --sign "$SIGN" "$APP"
+codesign --force --options runtime --timestamp=none --entitlements Resources/BlackSwanDevRClone.entitlements --sign "$SIGN" "$APP"
 codesign --verify --strict --verbose=1 "$APP" 2>&1 | tail -1
 
 cd "$DIST"
-ZIP="PigmentDev-rClone.zip"
+ZIP="BlackSwanDev-rClone.zip"
 rm -f "$ZIP" "$ZIP.sig"
 ditto -c -k --keepParent "$APP_NAME.app" "$ZIP"
 if [ -f "${PDRCLONE_KEY:-$HOME/.config/pdrclone/ed25519.key}" ]; then

@@ -94,7 +94,7 @@ struct LocalFolderEditor: View {
         panel.allowsMultipleSelection = extraFolders != nil
         panel.prompt = L("Choose")
         panel.message = extraFolders != nil ? L("Choose one or more folders to keep in sync. Hold ⌘ to select several.")
-                                            : L("Choose the folder PigmentDev rClone should keep in sync.")
+                                            : L("Choose the folder BlackSwanDev rClone should keep in sync.")
         if !job.localPath.isEmpty { panel.directoryURL = URL(fileURLWithPath: (job.localPath as NSString).deletingLastPathComponent) }
         guard panel.runModal() == .OK else { return }
         let paths = panel.urls.map(\.path)

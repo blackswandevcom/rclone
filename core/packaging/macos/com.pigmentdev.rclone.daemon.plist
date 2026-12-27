@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   LaunchAgent registered by the app with SMAppService.agent(plistName:).
-  Ship at: PigmentDev rClone.app/Contents/Library/LaunchAgents/com.pigmentdev.rclone.daemon.plist
+  Ship at: BlackSwanDev rClone.app/Contents/Library/LaunchAgents/com.pigmentdev.rclone.daemon.plist
   BundleProgram is relative to the app bundle.
 -->
 <plist version="1.0">

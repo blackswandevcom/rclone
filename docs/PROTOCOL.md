@@ -1,4 +1,4 @@
-# PigmentDev rClone — daemon IPC protocol (v1)
+# BlackSwanDev rClone — daemon IPC protocol (v1)
 
 The daemon `pdrcloned` and every client (the macOS app, the `pdrclone` CLI) talk over one local socket using **newline-delimited JSON-RPC 2.0** (one JSON object per line, UTF-8, `\n` terminated).
 

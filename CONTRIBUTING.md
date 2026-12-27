@@ -1,6 +1,6 @@
-# Contributing to PigmentDev rClone
+# Contributing to BlackSwanDev rClone
 
-Thanks for your interest in helping. PigmentDev rClone is a free, open-source (MIT) sync app for macOS, with a cross-platform daemon and CLI. It is powered by rclone, embedded as a Go library, and is not affiliated with the rclone project. This guide explains how to set up a development machine, how the repository is laid out, and how to send changes.
+Thanks for your interest in helping. BlackSwanDev rClone is a free, open-source (MIT) sync app for macOS, with a cross-platform daemon and CLI. It is powered by rclone, embedded as a Go library, and is not affiliated with the rclone project. This guide explains how to set up a development machine, how the repository is laid out, and how to send changes.
 
 By contributing you agree that your contribution is licensed under the [MIT License](LICENSE). There is no CLA and no DCO sign-off requirement.
 
@@ -53,7 +53,7 @@ cd mac
 scripts/build-app.sh
 ```
 
-The script builds the Swift package, builds and embeds the daemon into `Contents/MacOS`, ad-hoc signs the bundle, and writes it to `mac/dist/`. Open the result with `open "dist/PigmentDev rClone.app"`.
+The script builds the Swift package, builds and embeds the daemon into `Contents/MacOS`, ad-hoc signs the bundle, and writes it to `mac/dist/`. Open the result with `open "dist/BlackSwanDev rClone.app"`.
 
 For quick iterations on Swift code, `swift build` inside `mac/` is enough. The app needs a running daemon; the build script's embedded one is used by default.
 
@@ -66,7 +66,7 @@ rclone/
 ├─ .github/
 │  ├─ workflows/              # ci.yml, release-mac.yml, release-daemon.yml, pages.yml
 │  └─ ISSUE_TEMPLATE/         # bug, feature and provider request forms
-├─ core/                      # Go module github.com/pigment-dev/rclone/core
+├─ core/                      # Go module github.com/blackswandevcom/rclone/core
 │  ├─ cmd/pdrcloned  cmd/pdrclone
 │  ├─ internal/{api,config,accounts,jobs,engine,watch,sched,policy,store,platform,filters,dedupe,diag}
 │  ├─ backends.go             # explicit rclone backend imports
@@ -74,7 +74,7 @@ rclone/
 │  └─ testdata/
 ├─ mac/                       # SwiftPM package for the macOS app
 │  ├─ Package.swift
-│  ├─ Sources/PigmentDevRClone/{App,MenuBar,Windows,Wizard,Jobs,Accounts,ActionCenter,Logs,Settings,Glass,DaemonClient,Intents,Updater}
+│  ├─ Sources/BlackSwanDevRClone/{App,MenuBar,Windows,Wizard,Jobs,Accounts,ActionCenter,Logs,Settings,Glass,DaemonClient,Intents,Updater}
 │  ├─ Resources/              # Info.plist, entitlements, app icon, Localizable.xcstrings
 │  ├─ Tests/
 │  └─ scripts/                # build-app.sh, make-dmg.sh, make-icon.swift, release-key.swift, embed-daemon.sh

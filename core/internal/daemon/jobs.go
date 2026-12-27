@@ -9,14 +9,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/accounts"
-	"github.com/pigment-dev/rclone/core/internal/api"
-	"github.com/pigment-dev/rclone/core/internal/config"
-	"github.com/pigment-dev/rclone/core/internal/engine"
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/policy"
-	"github.com/pigment-dev/rclone/core/internal/sched"
+	"github.com/blackswandevcom/rclone/core/internal/accounts"
+	"github.com/blackswandevcom/rclone/core/internal/api"
+	"github.com/blackswandevcom/rclone/core/internal/config"
+	"github.com/blackswandevcom/rclone/core/internal/engine"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/policy"
+	"github.com/blackswandevcom/rclone/core/internal/sched"
 )
 
 // runReq is a request to run a job.

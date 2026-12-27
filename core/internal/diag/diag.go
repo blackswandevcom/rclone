@@ -12,8 +12,8 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/store"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/store"
 )
 
 // WriteLogs writes lines (oldest first) as text or JSON lines.

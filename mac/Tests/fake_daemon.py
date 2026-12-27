@@ -6,7 +6,7 @@ Stdlib only.
 
     python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock            # demo data, two jobs syncing
     python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock --idle     # nothing running (RSS measurement)
-    PDRCLONE_SOCKET=/tmp/pdr.sock "mac/dist/PigmentDev rClone.app/Contents/MacOS/PigmentDevRClone"
+    PDRCLONE_SOCKET=/tmp/pdr.sock "mac/dist/BlackSwanDev rClone.app/Contents/MacOS/BlackSwanDevRClone"
 """
 import argparse
 import asyncio
@@ -34,7 +34,7 @@ PROVIDERS = [
     {"id": "drive", "name": "Google Drive", "auth": "oauth", "category": "cloud", "popular": True, "fields": [
         {"name": "client_id", "label": "Client ID", "help": "Leave empty to use rclone's shared client.", "type": "string", "required": False, "default": None, "options": [], "advanced": True},
         {"name": "client_secret", "label": "Client secret", "help": "", "type": "password", "required": False, "default": None, "options": [], "advanced": True},
-        {"name": "scope", "label": "Access", "help": "What PigmentDev rClone may touch.", "type": "select", "required": False, "default": "drive",
+        {"name": "scope", "label": "Access", "help": "What BlackSwanDev rClone may touch.", "type": "select", "required": False, "default": "drive",
          "options": [{"value": "drive", "label": "Full access"}, {"value": "drive.file", "label": "Only files it creates"}], "advanced": False}]},
     {"id": "onedrive", "name": "OneDrive", "auth": "oauth", "category": "cloud", "popular": True, "fields": []},
     {"id": "dropbox", "name": "Dropbox", "auth": "oauth", "category": "cloud", "popular": True, "fields": []},

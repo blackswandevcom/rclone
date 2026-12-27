@@ -25,7 +25,7 @@ struct JobQuery: EntityQuery {
 
 struct RunJobIntent: AppIntent {
     static var title: LocalizedStringResource { "Run Sync Job" }
-    static var description: IntentDescription { IntentDescription("Starts a PigmentDev rClone job now.") }
+    static var description: IntentDescription { IntentDescription("Starts a BlackSwanDev rClone job now.") }
 
     @Parameter(title: "Job") var job: JobEntity
     @Parameter(title: "Dry run", default: false) var dryRun: Bool
@@ -39,7 +39,7 @@ struct RunJobIntent: AppIntent {
 
 struct PauseAllIntent: AppIntent {
     static var title: LocalizedStringResource { "Pause All Syncing" }
-    static var description: IntentDescription { IntentDescription("Pauses every PigmentDev rClone job.") }
+    static var description: IntentDescription { IntentDescription("Pauses every BlackSwanDev rClone job.") }
 
     @Parameter(title: "Minutes (empty = until resumed)") var minutes: Int?
 

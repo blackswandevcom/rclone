@@ -23,8 +23,8 @@ import (
 	"github.com/rclone/rclone/fs/rc/jobs"
 	rsync "github.com/rclone/rclone/fs/sync"
 
-	"github.com/pigment-dev/rclone/core/internal/filters"
-	"github.com/pigment-dev/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/filters"
+	"github.com/blackswandevcom/rclone/core/internal/model"
 )
 
 // Conflict copy suffixes (bisync appends a number, before the extension).

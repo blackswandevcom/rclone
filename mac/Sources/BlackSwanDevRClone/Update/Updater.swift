@@ -6,7 +6,7 @@ import RCloneKit
 import Security
 
 /// Self-updater (same approach as Hush/KeepMeUp; no Sparkle):
-/// reads GitHub Releases for pigment-dev/rclone, downloads the .zip, verifies its EdDSA (Ed25519)
+/// reads GitHub Releases for blackswandevcom/rclone, downloads the .zip, verifies its EdDSA (Ed25519)
 /// signature (`.zip.sig`) against `PDRClonePublicEDKey` in Info.plist, checks the code signature identifier,
 /// then swaps the bundle and relaunches.
 @MainActor
@@ -27,7 +27,7 @@ final class Updater {
     private(set) var latest: Release?
     @ObservationIgnored private var timer: Timer?
 
-    static let repo = "pigment-dev/rclone"
+    static let repo = "blackswandevcom/rclone"
 
     var currentVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0" }
 
@@ -53,7 +53,7 @@ final class Updater {
                                                 : "https://api.github.com/repos/\(Self.repo)/releases/latest")!
         var request = URLRequest(url: url)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("PigmentDevRClone/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+        request.setValue("BlackSwanDevRClone/\(currentVersion)", forHTTPHeaderField: "User-Agent")
         Task {
             let result = try? await URLSession.shared.data(for: request)
             let release = result.flatMap { Self.parse($0.0, beta: channel == "beta") }
@@ -79,7 +79,7 @@ final class Updater {
                 let archive = try Data(contentsOf: location)
                 guard Self.verify(archive, signature: signatureData) else {
                     try? FileManager.default.removeItem(at: location)
-                    throw UpdateError.message(L("The update isn't signed with PigmentDev's release key."))
+                    throw UpdateError.message(L("The update isn't signed with BlackSwanDev's release key."))
                 }
                 let app = try Self.unpack(location)
                 replaceAndRelaunch(with: app)
@@ -107,9 +107,9 @@ final class Updater {
         guard runTool("/usr/bin/ditto", ["-x", "-k", archive.path, work.path]) == 0 else {
             throw UpdateError.message(L("Couldn't unzip the update."))
         }
-        let app = work.appendingPathComponent("PigmentDev rClone.app")
+        let app = work.appendingPathComponent("BlackSwanDev rClone.app")
         guard Bundle(url: app)?.bundleIdentifier == "com.pigmentdev.rclone" else {
-            throw UpdateError.message(L("The download doesn't look like PigmentDev rClone."))
+            throw UpdateError.message(L("The download doesn't look like BlackSwanDev rClone."))
         }
         guard hasValidSignature(app) else { throw UpdateError.message(L("The update's code signature couldn't be verified.")) }
         return app

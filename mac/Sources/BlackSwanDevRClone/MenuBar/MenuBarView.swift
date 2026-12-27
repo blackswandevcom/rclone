@@ -44,7 +44,7 @@ struct MenuBarView: View {
         HStack(spacing: 12) {
             BrandMark(size: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text("PigmentDev rClone").font(PDFont.display(15, .heavy)).foregroundStyle(Theme.text)
+                Text("BlackSwanDev rClone").font(PDFont.display(15, .heavy)).foregroundStyle(Theme.text)
                 OverallStatusText()
             }
             Spacer()
@@ -130,7 +130,7 @@ struct MenuBarView: View {
                 .help("Settings")
             Button { NSApp.terminate(nil) } label: { Image(systemName: "power") }
                 .pdSecondary(large: false)
-                .help("Quit PigmentDev rClone")
+                .help("Quit BlackSwanDev rClone")
         }
     }
 

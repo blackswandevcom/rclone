@@ -1,4 +1,4 @@
-// Command pdrcloned is the PigmentDev rClone sync daemon.
+// Command pdrcloned is the BlackSwanDev rClone sync daemon.
 package main
 
 import (
@@ -12,11 +12,11 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/pigment-dev/rclone/core/internal/daemon"
-	"github.com/pigment-dev/rclone/core/internal/demo"
-	"github.com/pigment-dev/rclone/core/internal/paths"
-	"github.com/pigment-dev/rclone/core/internal/platform"
-	"github.com/pigment-dev/rclone/core/internal/version"
+	"github.com/blackswandevcom/rclone/core/internal/daemon"
+	"github.com/blackswandevcom/rclone/core/internal/demo"
+	"github.com/blackswandevcom/rclone/core/internal/paths"
+	"github.com/blackswandevcom/rclone/core/internal/platform"
+	"github.com/blackswandevcom/rclone/core/internal/version"
 )
 
 type flags struct {
@@ -29,7 +29,7 @@ func main() {
 	var f flags
 	root := &cobra.Command{
 		Use:           "pdrcloned",
-		Short:         "PigmentDev rClone sync daemon",
+		Short:         "BlackSwanDev rClone sync daemon",
 		Version:       version.Version,
 		SilenceUsage:  true,
 		SilenceErrors: true,

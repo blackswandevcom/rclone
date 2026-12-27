@@ -63,7 +63,7 @@ jobs:
         run: |
           python3 Tests/fake_daemon.py --socket /tmp/pdr-ci.sock --idle &
           sleep 2
-          PDRCLONE_SOCKET=/tmp/pdr-ci.sock "dist/PigmentDev rClone.app/Contents/MacOS/PigmentDevRClone" &
+          PDRCLONE_SOCKET=/tmp/pdr-ci.sock "dist/BlackSwanDev rClone.app/Contents/MacOS/BlackSwanDevRClone" &
           APP=$!
           sleep 8
           kill -0 $APP
@@ -72,11 +72,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: PigmentDev-rClone-mac
+          name: BlackSwanDev-rClone-mac
           path: |
-            mac/dist/PigmentDev-rClone.zip
-            mac/dist/PigmentDev-rClone.zip.sig
-            mac/dist/PigmentDev-rClone.dmg
+            mac/dist/BlackSwanDev-rClone.zip
+            mac/dist/BlackSwanDev-rClone.zip.sig
+            mac/dist/BlackSwanDev-rClone.dmg
           if-no-files-found: warn
 
       - name: Upload to release
@@ -87,6 +87,6 @@ jobs:
         run: |
           TAG="${RELEASE_TAG:-$GITHUB_REF_NAME}"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --generate-notes --latest
-          FILES=(dist/PigmentDev-rClone.zip dist/PigmentDev-rClone.dmg)
-          [ -f dist/PigmentDev-rClone.zip.sig ] && FILES+=(dist/PigmentDev-rClone.zip.sig)
+          FILES=(dist/BlackSwanDev-rClone.zip dist/BlackSwanDev-rClone.dmg)
+          [ -f dist/BlackSwanDev-rClone.zip.sig ] && FILES+=(dist/BlackSwanDev-rClone.zip.sig)
           gh release upload "$TAG" "${FILES[@]}" --clobber

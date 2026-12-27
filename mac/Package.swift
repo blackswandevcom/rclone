@@ -2,19 +2,19 @@
 import PackageDescription
 
 let package = Package(
-    name: "PigmentDevRClone",
+    name: "BlackSwanDevRClone",
     defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "PigmentDevRClone", targets: ["PigmentDevRClone"]),
+        .executable(name: "BlackSwanDevRClone", targets: ["BlackSwanDevRClone"]),
         .library(name: "RCloneKit", targets: ["RCloneKit"])
     ],
     targets: [
         .target(name: "RCloneKit", path: "Sources/RCloneKit"),
         .executableTarget(
-            name: "PigmentDevRClone",
+            name: "BlackSwanDevRClone",
             dependencies: ["RCloneKit"],
-            path: "Sources/PigmentDevRClone",
+            path: "Sources/BlackSwanDevRClone",
             linkerSettings: [
                 .linkedFramework("IOKit"),
                 .linkedFramework("ServiceManagement"),

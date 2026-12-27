@@ -1,6 +1,6 @@
-# PigmentDev rClone core (`pdrcloned` + `pdrclone`)
+# BlackSwanDev rClone core (`pdrcloned` + `pdrclone`)
 
-The cross-platform Go core of PigmentDev rClone: a sync daemon that embeds
+The cross-platform Go core of BlackSwanDev rClone: a sync daemon that embeds
 [rclone](https://rclone.org) v1.75 as a library, and a small CLI. The macOS app
 (`../mac`) and the CLI talk to the daemon over a local socket using the
 protocol in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md).

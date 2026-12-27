@@ -1,6 +1,6 @@
 # Homebrew packaging
 
-Source of truth for the two Homebrew packages. Homebrew reads them from the tap repositories [`pigment-dev/homebrew-gui`](https://github.com/pigment-dev/homebrew-gui) (apps) and [`pigment-dev/homebrew-cli`](https://github.com/pigment-dev/homebrew-cli) (command-line tools), not from here.
+Source of truth for the two Homebrew packages. Homebrew reads them from the tap repositories [`blackswandevcom/homebrew-gui`](https://github.com/blackswandevcom/homebrew-gui) (apps) and [`blackswandevcom/homebrew-cli`](https://github.com/blackswandevcom/homebrew-cli) (command-line tools), not from here.
 
 | File | Tap path | Installs |
 |---|---|---|
@@ -8,8 +8,8 @@ Source of truth for the two Homebrew packages. Homebrew reads them from the tap 
 | `Formula/pdrclone.rb` | `homebrew-cli/Formula/pdrclone.rb` | The `pdrclone` CLI and `pdrcloned` daemon only, for macOS and Linux. |
 
 ```sh
-brew install --cask pigment-dev/gui/rclone   # the Mac app (includes the CLI)
-brew install pigment-dev/cli/pdrclone        # CLI and daemon only
+brew install --cask blackswandevcom/gui/rclone   # the Mac app (includes the CLI)
+brew install blackswandevcom/cli/pdrclone        # CLI and daemon only
 ```
 
 Both provide a `pdrclone` command, so install one or the other.
@@ -18,9 +18,9 @@ Both provide a `pdrclone` command, so install one or the other.
 
 ```sh
 V=$(cat VERSION)
-gh release download "v$V" -R pigment-dev/rclone -p "PigmentDev-rClone.dmg" -p "checksums.txt" -D /tmp/pd-release
-shasum -a 256 /tmp/pd-release/PigmentDev-rClone.dmg   # -> sha256 in Casks/rclone.rb
+gh release download "v$V" -R blackswandevcom/rclone -p "BlackSwanDev-rClone.dmg" -p "checksums.txt" -D /tmp/pd-release
+shasum -a 256 /tmp/pd-release/BlackSwanDev-rClone.dmg   # -> sha256 in Casks/rclone.rb
 cat /tmp/pd-release/checksums.txt                     # -> the four sha256 values in Formula/pdrclone.rb
 ```
 
-Set `version` and the checksums in both files, copy them into the taps, run `brew audit --strict pigment-dev/gui/rclone` and `brew audit --strict pigment-dev/cli/pdrclone`, and push both taps.
+Set `version` and the checksums in both files, copy them into the taps, run `brew audit --strict blackswandevcom/gui/rclone` and `brew audit --strict blackswandevcom/cli/pdrclone`, and push both taps.

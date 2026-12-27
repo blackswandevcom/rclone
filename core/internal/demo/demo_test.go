@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/client"
-	"github.com/pigment-dev/rclone/core/internal/daemon"
-	"github.com/pigment-dev/rclone/core/internal/demo"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/paths"
+	"github.com/blackswandevcom/rclone/core/internal/client"
+	"github.com/blackswandevcom/rclone/core/internal/daemon"
+	"github.com/blackswandevcom/rclone/core/internal/demo"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/paths"
 )
 
 func TestDemoMode(t *testing.T) {

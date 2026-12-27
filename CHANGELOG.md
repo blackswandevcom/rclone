@@ -1,11 +1,16 @@
 # Changelog
 
-All notable changes to PigmentDev rClone are documented in this file.
+All notable changes to BlackSwanDev rClone are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- The app is now called **BlackSwanDev rClone** and the project lives at `blackswandevcom/rclone`. Your jobs, accounts and settings are kept: the data folder, bundle identifier and Keychain service did not change.
+- The Homebrew taps are now `blackswandevcom/gui` and `blackswandevcom/cli`.
 
 ## [1.0.0-beta.15] - 2026-12-19
 
@@ -169,4 +174,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sparkle updates signed with the project's own EdDSA key; Homebrew cask and CLI formula.
 - Documentation at https://pigment.dev/docs/rclone/.
 
-[Unreleased]: https://github.com/pigment-dev/rclone/commits/main
+[Unreleased]: https://github.com/blackswandevcom/rclone/commits/main

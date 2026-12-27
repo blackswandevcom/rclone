@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        PigmentDev rClone uses rclone backends. Providers that rclone already supports are much easier to add. You can check the list at https://rclone.org/overview/.
+        BlackSwanDev rClone uses rclone backends. Providers that rclone already supports are much easier to add. You can check the list at https://rclone.org/overview/.
 
         If your provider speaks S3, WebDAV, SFTP or FTP, try the generic option first. It may already work.
   - type: checkboxes

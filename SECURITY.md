@@ -1,6 +1,6 @@
 # Security Policy
 
-PigmentDev rClone handles credentials for your cloud accounts and has access to your files, so we take security reports seriously. This page explains which versions get fixes, how to report a problem privately, and what is in scope.
+BlackSwanDev rClone handles credentials for your cloud accounts and has access to your files, so we take security reports seriously. This page explains which versions get fixes, how to report a problem privately, and what is in scope.
 
 ## Supported versions
 
@@ -19,7 +19,7 @@ Please **do not** open a public issue, Discussion or pull request for a security
 
 Report it privately in one of these ways:
 
-1. **GitHub Security Advisories (preferred):** go to the [Security tab of pigment-dev/rclone](https://github.com/pigment-dev/rclone/security) and click **Report a vulnerability**.
+1. **GitHub Security Advisories (preferred):** go to the [Security tab of blackswandevcom/rclone](https://github.com/blackswandevcom/rclone/security) and click **Report a vulnerability**.
 2. **Email:** support@pigment.dev, with "Security" in the subject line.
 
 Please include:

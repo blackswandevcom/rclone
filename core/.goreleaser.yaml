@@ -21,8 +21,8 @@ builds:
     flags: [-trimpath]
     ldflags:
       - -s -w
-      - -X github.com/pigment-dev/rclone/core/internal/version.Version={{ .Version }}
-      - -X github.com/pigment-dev/rclone/core/internal/version.Commit={{ .ShortCommit }}
+      - -X github.com/blackswandevcom/rclone/core/internal/version.Version={{ .Version }}
+      - -X github.com/blackswandevcom/rclone/core/internal/version.Commit={{ .ShortCommit }}
   - id: pdrclone
     main: ./cmd/pdrclone
     binary: pdrclone
@@ -35,8 +35,8 @@ builds:
     flags: [-trimpath]
     ldflags:
       - -s -w
-      - -X github.com/pigment-dev/rclone/core/internal/version.Version={{ .Version }}
-      - -X github.com/pigment-dev/rclone/core/internal/version.Commit={{ .ShortCommit }}
+      - -X github.com/blackswandevcom/rclone/core/internal/version.Version={{ .Version }}
+      - -X github.com/blackswandevcom/rclone/core/internal/version.Commit={{ .ShortCommit }}
 
 archives:
   - id: default
@@ -57,9 +57,9 @@ nfpms:
   - id: packages
     package_name: pdrclone
     ids: [pdrcloned, pdrclone]
-    vendor: PigmentDev
+    vendor: BlackSwanDev
     homepage: https://pigment.dev/products/rclone/
-    maintainer: PigmentDev <support@pigment.dev>
+    maintainer: BlackSwanDev <support@pigment.dev>
     description: Lightweight cloud sync daemon and CLI (Google Drive, OneDrive, Dropbox, S3, SFTP…) powered by rclone.
     license: MIT
     formats: [deb, rpm]
@@ -84,7 +84,7 @@ changelog:
 
 release:
   github:
-    owner: pigment-dev
+    owner: blackswandevcom
     name: rclone
   name_template: "pdrclone {{ .Version }}"
   draft: false

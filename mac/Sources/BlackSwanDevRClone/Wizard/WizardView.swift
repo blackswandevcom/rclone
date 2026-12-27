@@ -232,7 +232,7 @@ struct WizardView: View {
 
     private var subhead: String {
         switch step {
-        case .welcome: return "PigmentDev rClone keeps folders on this Mac in sync with Google Drive, OneDrive, Dropbox, S3, SFTP and more — quietly, with a tiny memory footprint, and without copying your .git folders."
+        case .welcome: return "BlackSwanDev rClone keeps folders on this Mac in sync with Google Drive, OneDrive, Dropbox, S3, SFTP and more — quietly, with a tiny memory footprint, and without copying your .git folders."
         case .permissions: return "All optional. You can change these later in System Settings."
         case .account: return "Choose a connected account, or add a new one."
         case .local: return "Each folder and everything inside it (minus exclusions) will sync. You can add several."

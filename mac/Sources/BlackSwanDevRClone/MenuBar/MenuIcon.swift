@@ -136,7 +136,7 @@ enum MenuIconRenderer {
 @Observable
 final class MenuIconController {
     private(set) var image: NSImage
-    private(set) var accessibilityLabel = "PigmentDev rClone"
+    private(set) var accessibilityLabel = "BlackSwanDev rClone"
 
     @ObservationIgnored private let model: AppModel
     @ObservationIgnored private let prefs: Prefs

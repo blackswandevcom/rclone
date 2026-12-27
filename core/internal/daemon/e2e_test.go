@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pigment-dev/rclone/core/internal/api"
-	"github.com/pigment-dev/rclone/core/internal/client"
-	"github.com/pigment-dev/rclone/core/internal/ipc"
-	"github.com/pigment-dev/rclone/core/internal/model"
-	"github.com/pigment-dev/rclone/core/internal/paths"
+	"github.com/blackswandevcom/rclone/core/internal/api"
+	"github.com/blackswandevcom/rclone/core/internal/client"
+	"github.com/blackswandevcom/rclone/core/internal/ipc"
+	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/paths"
 )
 
 func shortTemp(t *testing.T) string {
