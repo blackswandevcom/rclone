@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.17] - 2026-12-27
+
+### Fixed
+
+- The logo in the window's title bar now says BlackSwanDev rClone. beta.16 still showed the old name there.
+
 ## [1.0.0-beta.16] - 2026-12-27
 
 ### Changed

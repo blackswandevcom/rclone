@@ -19,6 +19,11 @@ done
 rsvg-convert -w 1600 "$B/logo-horizontal.svg" -o "$B/png/logo-horizontal-1600.png"
 rsvg-convert -w 1600 "$B/logo-horizontal-dark.svg" -o "$B/png/logo-horizontal-dark-1600.png"
 
+# logo in the app window title bar
+for v in "" -dark; do
+  rsvg-convert -h 208 "$B/logo-horizontal$v.svg" -o "mac/Resources/Brand/logo-horizontal$v.png"
+done
+
 # .icns
 TMP=$(mktemp -d)
 SET="$TMP/AppIcon.iconset"; mkdir -p "$SET"
