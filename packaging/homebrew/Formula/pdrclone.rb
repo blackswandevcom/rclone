@@ -1,28 +1,28 @@
 class Pdrclone < Formula
   desc "Sync daemon and CLI for BlackSwanDev rClone, powered by rclone"
   homepage "https://pigment.dev/products/rclone/"
-  version "1.0.0-beta.15"
+  version "1.0.0-beta.16"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/pdrclone_#{version}_darwin_arm64.tar.gz"
-      sha256 "31e35cf8681d57b30659d533b49c15d151ebd19d196377a531a83754ee9870e3"
+      sha256 "715ba9d09bee70c504c14555453d24facb2913475be61ba8bda6dd24846bfd27"
     end
     on_intel do
       url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/pdrclone_#{version}_darwin_amd64.tar.gz"
-      sha256 "3feb32a526d434c791799876420b60dfde8bf167ab6a59f9090f77fdeb563dae"
+      sha256 "e3f69045211ab1a72cdbd8963fd6231898b639dede9a00dfb91504d06cb777f6"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/pdrclone_#{version}_linux_arm64.tar.gz"
-      sha256 "af6d0595783a4edb6cf391698d32d7b1529f6d3842c16eacd965056b79cf70a0"
+      sha256 "9ce1dd3803a95119c3425b5ca41831970dff9c2683d9a8b27f3c56cb636156e0"
     end
     on_intel do
       url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/pdrclone_#{version}_linux_amd64.tar.gz"
-      sha256 "2d7e775d75c1fc92246791fd76dd3d22434a397c0a3005b6d9edd5ce6958cad0"
+      sha256 "7f04b35458543308ac951ab398a7e24008a874da187dc5d3e6c02c73be816a3b"
     end
   end
 

@@ -1,6 +1,6 @@
 cask "rclone" do
-  version "1.0.0-beta.15"
-  sha256 "ba57a8cb3b702a779e27adde27abd6ef92a7b5e205c8d84d0a0f16a6ebd41d93"
+  version "1.0.0-beta.16"
+  sha256 "cbeadf8e6b99e197b396b58a8bfdb2ccc3b6bb645c409aace8b5d3589927d136"
 
   url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/BlackSwanDev-rClone.dmg"
   name "BlackSwanDev rClone"
