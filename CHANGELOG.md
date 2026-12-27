@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Homebrew packages moved to `amirhp-com/tap`: `brew install --cask amirhp-com/tap/rclone` for the app, `brew install amirhp-com/tap/pdrclone` for the CLI.
+
 ## [1.0.0-beta.17] - 2026-12-27
 
 ### Fixed
