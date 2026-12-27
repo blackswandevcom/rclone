@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/blackswandevcom/rclone/security/advisories/new
     about: Please report security problems privately, not in a public issue.
   - name: Help documentation
-    url: https://pigment.dev/docs/rclone/
+    url: https://blackswandev.com/rclone/docs/
     about: Getting started, accounts, filters, troubleshooting and more.

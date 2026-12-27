@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.18] - 2026-12-27
+
 ### Changed
 
+- The website, documentation and help moved to [blackswandev.com/rclone](https://blackswandev.com/rclone/). The links in Settings, in the account form and in the Homebrew packages open the new pages.
+- Support and security reports now go to support@blackswandev.com.
 - Homebrew packages moved to `amirhp-com/tap`: `brew install --cask amirhp-com/tap/rclone` for the app, `brew install amirhp-com/tap/pdrclone` for the CLI.
 
 ## [1.0.0-beta.17] - 2026-12-27
@@ -185,6 +189,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First-run wizard, Shortcuts actions, and a `pdrclone://` URL scheme.
 - Encrypted rclone config with its passphrase in the macOS Keychain (Secret Service on Linux, Credential Manager on Windows).
 - Sparkle updates signed with the project's own EdDSA key; Homebrew cask and CLI formula.
-- Documentation at https://pigment.dev/docs/rclone/.
+- Documentation at https://blackswandev.com/rclone/docs/.
 
 [Unreleased]: https://github.com/blackswandevcom/rclone/commits/main

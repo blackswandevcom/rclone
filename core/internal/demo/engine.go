@@ -31,10 +31,10 @@ type Engine struct {
 func NewEngine() *Engine { return &Engine{Finished: make(chan string, 16)} }
 
 var demoFiles = []string{
-	"pigment-site/assets/hero-poster.png", "pigment-site/assets/demo.mp4", "rclone-app/docs/media/dashboard-dark.png",
+	"studio-site/assets/hero-poster.png", "studio-site/assets/demo.mp4", "rclone-app/docs/media/dashboard-dark.png",
 	"client-acme/brand/Acme Brand Book.pdf", "client-acme/exports/landing-v3.fig", "keep-me-up/dist/KeepMeUp.dmg",
 	"photos-2026/IMG_4021.HEIC", "photos-2026/IMG_4022.HEIC", "invoices/2026-10/INV-1042.pdf", "hush/Resources/AppIcon.icns",
-	"pigment-site/index.html", "rclone-app/core/internal/engine/run.go", "client-acme/video/teaser-4k.mov",
+	"studio-site/index.html", "rclone-app/core/internal/engine/run.go", "client-acme/video/teaser-4k.mov",
 }
 
 // Run simulates a run. The long upload of the "Projects" job drives the
@@ -102,7 +102,7 @@ func (e *Engine) log(level string, spec engine.RunSpec, msg string) {
 // Preview returns a canned but plausible preview.
 func (e *Engine) Preview(_ context.Context, spec engine.RunSpec) (*model.Preview, error) {
 	p := &model.Preview{Adds: 1284, Updates: 37, Deletes: 4, Excluded: 9, Bytes: 3_412_000_000}
-	p.Sample.Adds = []string{"pigment-site/index.html", "pigment-site/assets/site.css", "rclone-app/README.md", "client-acme/brand/logo.svg"}
+	p.Sample.Adds = []string{"studio-site/index.html", "studio-site/assets/site.css", "rclone-app/README.md", "client-acme/brand/logo.svg"}
 	p.Sample.Updates = []string{"invoices/2026-10/INV-1042.pdf", "rclone-app/core/go.mod"}
 	p.Sample.Deletes = []string{"old-drafts/landing-v1.fig", "tmp/export.zip"}
 	if spec.Job.DeletePolicy == model.DeleteNever || spec.Job.Direction == model.DirTwoWay {
@@ -110,7 +110,7 @@ func (e *Engine) Preview(_ context.Context, spec engine.RunSpec) (*model.Preview
 	}
 	p.Sample.Excluded = []model.Excluded{
 		{Path: "rclone-app/.git/", Rule: "- .git/** (preset vcs)"},
-		{Path: "pigment-site/node_modules/", Rule: "- node_modules/** (preset deps)"},
+		{Path: "studio-site/node_modules/", Rule: "- node_modules/** (preset deps)"},
 		{Path: "rclone-app/.claude/", Rule: "- .claude/** (preset ide)"},
 		{Path: ".DS_Store", Rule: "- .DS_Store (preset osjunk)"},
 		{Path: "hush/.build/", Rule: "- .build/** (preset build)"},

@@ -52,7 +52,7 @@ var plistTmpl = template.Must(template.New("plist").Parse(`<?xml version="1.0" e
 func SystemdUnit(program string) string {
 	return fmt.Sprintf(`[Unit]
 Description=BlackSwanDev rClone sync daemon
-Documentation=https://pigment.dev/docs/rclone/
+Documentation=https://blackswandev.com/rclone/docs/
 After=network-online.target
 
 [Service]

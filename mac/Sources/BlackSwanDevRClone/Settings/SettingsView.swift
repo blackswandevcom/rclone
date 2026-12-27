@@ -483,7 +483,7 @@ struct AccountsSettings: View {
                 Text("Google Drive, OneDrive, Dropbox and Box sign-ins use rclone's shared client IDs by default. Shared IDs have rate limits, and Google is retiring rclone's shared ID during 2026. Create your own (free, about five minutes): when adding the account, open “Advanced” and follow the step-by-step guide.")
                     .font(PDFont.text(12.5)).foregroundStyle(Theme.textSecondary).fixedSize(horizontal: false, vertical: true)
                 HStack {
-                    Button("Step-by-step guide") { NSWorkspace.shared.open(URL(string: "https://pigment.dev/kb/rclone-use-your-own-oauth-client-id/")!) }.pdSecondary(large: false)
+                    Button("Step-by-step guide") { NSWorkspace.shared.open(URL(string: "https://blackswandev.com/rclone/help/use-your-own-oauth-client-id/")!) }.pdSecondary(large: false)
                     Button("Manage accounts") { router.show(.accounts) }.buttonStyle(.link)
                 }
             }
@@ -635,9 +635,9 @@ struct AboutSettings: View {
             SettingsGroup(title: "Links") {
                 HStack(spacing: 10) {
                     link("GitHub", "https://github.com/blackswandevcom/rclone")
-                    link("Website", "https://pigment.dev/products/rclone/")
+                    link("Website", "https://blackswandev.com/rclone/")
                     link("Report an issue", "https://github.com/blackswandevcom/rclone/issues/new/choose")
-                    link("Help", "https://pigment.dev/docs/rclone/")
+                    link("Help", "https://blackswandev.com/rclone/docs/")
                 }
             }
             SettingsGroup(title: "Licenses") {

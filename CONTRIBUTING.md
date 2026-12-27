@@ -6,7 +6,7 @@ By contributing you agree that your contribution is licensed under the [MIT Lice
 
 ## Ways to help
 
-- Report bugs with a diagnostics bundle (see https://pigment.dev/kb-topic/rclone/).
+- Report bugs with a diagnostics bundle (see https://blackswandev.com/rclone/help/).
 - Request a provider or a feature using the issue forms.
 - Improve the docs in `docs/help/`. Small fixes are very welcome.
 - Pick up an issue labelled `good first issue` or `help wanted`.

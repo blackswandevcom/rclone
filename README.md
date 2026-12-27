@@ -15,19 +15,22 @@
 </p>
 
 <p align="center">
-  <a href="https://pigment.dev/products/rclone/"><b>Website</b></a> ·
-  <a href="https://pigment.dev/docs/rclone/">Documentation</a> ·
-  <a href="https://pigment.dev/kb-topic/rclone/">Help and FAQs</a> ·
+  <a href="https://blackswandev.com/rclone/"><b>Website</b></a> ·
+  <a href="https://blackswandev.com/rclone/docs/">Documentation</a> ·
+  <a href="https://blackswandev.com/rclone/help/">Help and FAQs</a> ·
   <a href="https://github.com/blackswandevcom/rclone/releases/latest/download/BlackSwanDev-rClone.dmg">Download for Mac</a>
 </p>
 
 <p align="center">
-  <img src="docs/media/demo.gif" alt="BlackSwanDev rClone: setting up a sync job and the first sync" width="880">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/screenshot-dashboard-dark.png">
+    <img src="docs/media/screenshot-dashboard.png" alt="BlackSwanDev rClone: the dashboard while a job is syncing" width="880">
+  </picture>
 </p>
 
 BlackSwanDev rClone is a free, open-source macOS app that keeps chosen folders on your Mac in sync with cloud and server storage, with one-way or two-way sync, schedules, and exclusions for `.git`, `node_modules` and other folders you don't want in the cloud. The sync engine is [rclone](https://rclone.org), embedded as a Go library. Windows and Linux get the sync daemon and the `pdrclone` CLI.
 
-Features, screenshots, documentation and FAQs are on the **[product page](https://pigment.dev/products/rclone/)**.
+Features, screenshots, documentation and FAQs are on the **[product page](https://blackswandev.com/rclone/)**.
 
 ## Install
 

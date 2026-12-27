@@ -20,7 +20,7 @@ Please **do not** open a public issue, Discussion or pull request for a security
 Report it privately in one of these ways:
 
 1. **GitHub Security Advisories (preferred):** go to the [Security tab of blackswandevcom/rclone](https://github.com/blackswandevcom/rclone/security) and click **Report a vulnerability**.
-2. **Email:** support@pigment.dev, with "Security" in the subject line.
+2. **Email:** support@blackswandev.com, with "Security" in the subject line.
 
 Please include:
 

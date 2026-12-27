@@ -16,7 +16,7 @@ body:
       options:
         - label: I searched existing issues and this is not a duplicate.
           required: true
-        - label: I read the relevant help page and the troubleshooting guide (https://pigment.dev/docs/rclone/).
+        - label: I read the relevant help page and the troubleshooting guide (https://blackswandev.com/rclone/docs/).
           required: false
   - type: input
     id: version

@@ -1,6 +1,6 @@
 class Pdrclone < Formula
   desc "Sync daemon and CLI for BlackSwanDev rClone, powered by rclone"
-  homepage "https://pigment.dev/products/rclone/"
+  homepage "https://blackswandev.com/rclone/"
   version "1.0.0-beta.17"
   license "MIT"
 
@@ -52,7 +52,7 @@ class Pdrclone < Formula
 
       Use only one of these, not both.
 
-      Help: https://pigment.dev/docs/rclone/
+      Help: https://blackswandev.com/rclone/docs/
     EOS
   end
 

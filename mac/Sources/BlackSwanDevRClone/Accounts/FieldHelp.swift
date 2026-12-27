@@ -156,7 +156,7 @@ struct OwnClientIDGuide: View {
                 Image(systemName: "key.viewfinder").foregroundStyle(Brand.cobalt)
                 Text("Use your own client ID").font(PDFont.text(13, .semibold)).foregroundStyle(Theme.text)
                 Spacer()
-                Link("Full guide", destination: URL(string: "https://pigment.dev/kb/rclone-use-your-own-oauth-client-id/")!).font(PDFont.text(12, .semibold))
+                Link("Full guide", destination: URL(string: "https://blackswandev.com/rclone/help/use-your-own-oauth-client-id/")!).font(PDFont.text(12, .semibold))
             }
             Text("Optional. The built-in ID is shared by every rclone user and can hit rate limits or be retired by the provider. Your own ID is free and takes about five minutes.")
                 .font(PDFont.text(11.5)).foregroundStyle(Theme.textSecondary).fixedSize(horizontal: false, vertical: true)

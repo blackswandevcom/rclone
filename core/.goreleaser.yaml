@@ -58,8 +58,8 @@ nfpms:
     package_name: pdrclone
     ids: [pdrcloned, pdrclone]
     vendor: BlackSwanDev
-    homepage: https://pigment.dev/products/rclone/
-    maintainer: BlackSwanDev <support@pigment.dev>
+    homepage: https://blackswandev.com/rclone/
+    maintainer: BlackSwanDev <support@blackswandev.com>
     description: Lightweight cloud sync daemon and CLI (Google Drive, OneDrive, Dropbox, S3, SFTP…) powered by rclone.
     license: MIT
     formats: [deb, rpm]

@@ -5,7 +5,7 @@ cask "rclone" do
   url "https://github.com/blackswandevcom/rclone/releases/download/v#{version}/BlackSwanDev-rClone.dmg"
   name "BlackSwanDev rClone"
   desc "Sync Mac folders with Google Drive, OneDrive, Dropbox, S3 and more, powered by rclone"
-  homepage "https://pigment.dev/products/rclone/"
+  homepage "https://blackswandev.com/rclone/"
 
   livecheck do
     url :url
@@ -43,6 +43,6 @@ cask "rclone" do
     `brew uninstall --zap` does not remove that Keychain item; delete it
     in Keychain Access if you no longer need it.
 
-    Help: https://pigment.dev/docs/rclone/
+    Help: https://blackswandev.com/rclone/docs/
   EOS
 end

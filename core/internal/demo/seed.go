@@ -86,7 +86,7 @@ func Seed(p paths.Paths) error {
 	projects.Triggers.OnChange, projects.Triggers.DebounceSec = true, 10
 	docs := mk(JobDocuments, "Documents", HomeUser+"/Documents", AccWork, "Documents", model.DirTwoWay, model.DeleteArchive, model.ConflictAsk, ago(35*24*time.Hour))
 	docs.Triggers.IntervalMin = model.Ptr(30)
-	site := mk(JobWebsite, "Website backups", HomeUser+"/Sites", AccBackups, "pigment-backups/sites", model.DirUpload, model.DeleteMirror, model.ConflictNewer, ago(25*24*time.Hour))
+	site := mk(JobWebsite, "Website backups", HomeUser+"/Sites", AccBackups, "studio-backups/sites", model.DirUpload, model.DeleteMirror, model.ConflictNewer, ago(25*24*time.Hour))
 	site.Triggers.Daily = model.Ptr("03:00")
 	nas := mk(JobNAS, "Photo archive → NAS", HomeUser+"/Pictures/Exports", AccNAS, "volume1/photos", model.DirUpload, model.DeleteNever, model.ConflictNewer, ago(15*24*time.Hour))
 	nas.Network.SSIDAllow = []string{"Home"}
@@ -148,7 +148,7 @@ func Seed(p paths.Paths) error {
 	lines := []ll{
 		{26 * time.Hour, "notice", "", "", "pdrcloned started (pid 412, darwin/arm64)", ""},
 		{26 * time.Hour, "notice", JobProjects, "run_p0a1b2", `Started full sync of "Projects" (schedule)`, ""},
-		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Copied (new)", "pigment-site/assets/hero.webp"},
+		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Copied (new)", "studio-site/assets/hero.webp"},
 		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Moved into archive .pdrclone-archive/" + ago(26*time.Hour).Format("2006-01-02"), "old/landing-v1.fig"},
 		{26 * time.Hour, "notice", JobProjects, "run_p0a1b2", `Finished "Projects": 512 file(s), 2.0 GiB, 3 deleted, 0 conflict(s) in 4m0s`, ""},
 		{9 * time.Hour, "notice", JobWebsite, "run_s0c3d4", `Started full sync of "Website backups" (schedule)`, ""},
@@ -160,7 +160,7 @@ func Seed(p paths.Paths) error {
 		{5 * time.Hour, "notice", JobDocuments, "run_d0a1b2", `Finished "Documents": 8 file(s), 11.8 MiB, 1 deleted, 0 conflict(s) in 31s`, ""},
 		{3 * time.Hour, "notice", JobProjects, "run_p0c3d4", `Started quick sync of 19 changed file(s) of "Projects" (files changed)`, ""},
 		{3 * time.Hour, "debug", JobProjects, "run_p0c3d4", "Excluded (Path Filter)", "rclone-app/.git/index"},
-		{3 * time.Hour, "debug", JobProjects, "run_p0c3d4", "Excluded (Path Filter)", "pigment-site/node_modules/.package-lock.json"},
+		{3 * time.Hour, "debug", JobProjects, "run_p0c3d4", "Excluded (Path Filter)", "studio-site/node_modules/.package-lock.json"},
 		{3 * time.Hour, "debug", JobProjects, "run_p0c3d4", "Excluded (Path Filter)", "rclone-app/.claude/settings.local.json"},
 		{3 * time.Hour, "info", JobProjects, "run_p0c3d4", "Copied (new)", "rclone-app/core/internal/engine/run.go"},
 		{3 * time.Hour, "info", JobProjects, "run_p0c3d4", "Copied (replaced existing)", "rclone-app/README.md"},
