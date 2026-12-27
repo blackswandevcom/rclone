@@ -159,7 +159,7 @@ func (d *Daemon) Start() error {
 			d.logf("error", nil, nil, "rpc server: %v", err)
 		}
 	}()
-	d.logf("notice", nil, nil, "pdrcloned started (pid %d, %s/%s, socket %s)", os.Getpid(), runtime.GOOS, runtime.GOARCH, d.opt.Paths.Socket)
+	d.logf("notice", nil, nil, "bsrcloned started (pid %d, %s/%s, socket %s)", os.Getpid(), runtime.GOOS, runtime.GOARCH, d.opt.Paths.Socket)
 	d.mu.Lock()
 	for id := range d.jobs {
 		d.refreshWatchLocked(id)
@@ -185,7 +185,7 @@ func (d *Daemon) Done() <-chan struct{} { return d.done }
 // Stop cancels runs, closes the socket and flushes the store.
 func (d *Daemon) Stop() {
 	d.stopOnce.Do(func() {
-		d.logf("notice", nil, nil, "pdrcloned stopping")
+		d.logf("notice", nil, nil, "bsrcloned stopping")
 		d.cancel()
 		d.mu.Lock()
 		for _, rt := range d.jobs {

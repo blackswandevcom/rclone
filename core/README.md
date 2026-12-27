@@ -1,4 +1,4 @@
-# BlackSwanDev rClone core (`pdrcloned` + `pdrclone`)
+# BlackSwanDev rClone core (`bsrcloned` + `bsrclone`)
 
 The cross-platform Go core of BlackSwanDev rClone: a sync daemon that embeds
 [rclone](https://rclone.org) v1.75 as a library, and a small CLI. The macOS app
@@ -6,15 +6,15 @@ The cross-platform Go core of BlackSwanDev rClone: a sync daemon that embeds
 protocol in [`docs/PROTOCOL.md`](../docs/PROTOCOL.md).
 
 ```
-cmd/pdrcloned     daemon: run | install | uninstall   (--socket --home --demo --log-level -v --memory-limit)
-cmd/pdrclone      CLI: status, job, account, logs, config, daemon   (--json --socket --home)
+cmd/bsrcloned     daemon: run | install | uninstall   (--socket --home --demo --log-level -v --memory-limit)
+cmd/bsrclone      CLI: status, job, account, logs, config, daemon   (--json --socket --home)
 internal/
   api        NDJSON JSON-RPC 2.0 server: hello gate, subscriptions, coalesced progress
   client     JSON-RPC client used by the CLI and tests
   ipc        unix socket (0600) / Windows named pipe (go-winio)
-  paths      per-OS data dir + socket; PDRCLONE_HOME / PDRCLONE_SOCKET overrides
+  paths      per-OS data dir + socket; BSRCLONE_HOME / BSRCLONE_SOCKET overrides
   config     jobs.json / accounts.json / settings.json (versioned, atomic writes)
-  keyring    rclone.conf passphrase in the OS keyring (file fallback under PDRCLONE_HOME)
+  keyring    rclone.conf passphrase in the OS keyring (file fallback under BSRCLONE_HOME)
   engine     rclone in-process: sync/copy/bisync, preview, remote ops, log capture
   accounts   provider catalogue from rclone's registry, non-interactive config + OAuth
   filters    presets, custom rules, .gitignore, size/age, "why excluded"
@@ -52,19 +52,19 @@ bisync state-file guard, and an end-to-end JSON-RPC session over a real socket.
 ## Run
 
 ```sh
-go run ./cmd/pdrcloned run -v                       # real daemon, default data dir
-go run ./cmd/pdrcloned --demo --socket /tmp/pdr.sock  # demo mode (see below)
-go run ./cmd/pdrclone --socket /tmp/pdr.sock status
+go run ./cmd/bsrcloned run -v                       # real daemon, default data dir
+go run ./cmd/bsrcloned --demo --socket /tmp/pdr.sock  # demo mode (see below)
+go run ./cmd/bsrclone --socket /tmp/pdr.sock status
 ```
 
 Data dir: macOS `~/Library/Application Support/PigmentDev rClone/`, Linux
-`~/.config/pdrclone/` + `~/.local/share/pdrclone/`, Windows `%APPDATA%\PigmentDev rClone\`.
-`PDRCLONE_HOME` (or `--home`) puts everything, including the socket, in one folder
+`~/.config/bsrclone/` + `~/.local/share/bsrclone/`, Windows `%APPDATA%\PigmentDev rClone\`.
+`BSRCLONE_HOME` (or `--home`) puts everything, including the socket, in one folder
 and stores the rclone.conf key in a 0600 file there instead of the keyring.
 
 ### Demo mode
 
-`pdrcloned --demo` seeds four accounts (Google Drive "Work", Dropbox "Personal",
+`bsrcloned --demo` seeds four accounts (Google Drive "Work", Dropbox "Personal",
 Cloudflare R2 "Backups", SFTP "NAS"), five jobs (running, idle, error, waiting
 for Wi-Fi, needs baseline), ~30 log lines and three Action Center items
 (conflict, sign-in expired, max-delete stop), and loops a simulated upload with
@@ -75,10 +75,10 @@ is ignored so the "waiting" job stays put for screenshots.
 
 ### Service install
 
-`pdrcloned install` writes `~/Library/LaunchAgents/com.pigmentdev.rclone.daemon.plist`
+`bsrcloned install` writes `~/Library/LaunchAgents/com.pigmentdev.rclone.daemon.plist`
 (macOS), a systemd user unit (Linux), or a logon task (Windows). The Mac app instead
 registers `packaging/macos/com.pigmentdev.rclone.daemon.plist` with `SMAppService`
-from `Contents/Library/LaunchAgents/` (BundleProgram `Contents/MacOS/pdrcloned`).
+from `Contents/Library/LaunchAgents/` (BundleProgram `Contents/MacOS/bsrcloned`).
 
 ## How syncs map to rclone
 
@@ -86,14 +86,14 @@ from `Contents/Library/LaunchAgents/` (BundleProgram `Contents/MacOS/pdrcloned`)
 |---|---|
 | upload / download, `mirror` | `sync` (dest mirrors source) |
 | upload / download, `never` | `copy` |
-| `archive` | `sync` with `--backup-dir <dest>/.pdrclone-archive/<date>`, pruned after `archiveRetentionDays` |
+| `archive` | `sync` with `--backup-dir <dest>/.bsrclone-archive/<date>`, pruned after `archiveRetentionDays` |
 | two-way | `bisync --resilient --recover`, workdir `<data>/bisync/<jobId>` |
 | conflict `newer` / `preferLocal` / `preferRemote` | `--conflict-resolve newer / path1 / path2` (loser kept with a suffix) |
 | conflict `keepBoth` / `ask` | `--conflict-resolve none`; `ask` adds an Action Center item per file |
 | on-change upload | `copy` of the changed paths only (`--files-from` equivalent), full reconcile every 6 h |
 
 Filters are compiled into an rclone filter attached to the run context (custom rules
-first, then `.gitignore`, then presets; `.pdrclone-archive` is always excluded).
+first, then `.gitignore`, then presets; `.bsrclone-archive` is always excluded).
 One-way runs with deletes do a listing pre-flight and stop with a `maxDeleteAbort`
 Action when more than `maxDeletePercent` of the destination would be deleted;
 two-way runs use bisync's own `--max-delete`.

@@ -33,7 +33,7 @@ func statusCmd() *cobra.Command {
 			if _, err := callInto("daemon.info", nil, &info); err != nil {
 				return err
 			}
-			fmt.Printf("pdrcloned %v (rclone %v) pid %v, up %vs, %v running, RSS %s\n\n",
+			fmt.Printf("bsrcloned %v (rclone %v) pid %v, up %vs, %v running, RSS %s\n\n",
 				info["daemonVersion"], info["rcloneVersion"], info["pid"], info["uptimeSec"], info["jobsRunning"], human(int64(info["rssBytes"].(float64))))
 			return printJobs()
 		},

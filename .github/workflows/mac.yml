@@ -63,7 +63,7 @@ jobs:
         run: |
           python3 Tests/fake_daemon.py --socket /tmp/pdr-ci.sock --idle &
           sleep 2
-          PDRCLONE_SOCKET=/tmp/pdr-ci.sock "dist/BlackSwanDev rClone.app/Contents/MacOS/BlackSwanDevRClone" &
+          BSRCLONE_SOCKET=/tmp/pdr-ci.sock "dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone" &
           APP=$!
           sleep 8
           kill -0 $APP

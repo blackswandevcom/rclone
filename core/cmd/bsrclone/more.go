@@ -283,9 +283,9 @@ func configCmd() *cobra.Command {
 	return cmd
 }
 
-// daemonBinary finds pdrcloned next to this executable or on PATH.
+// daemonBinary finds bsrcloned next to this executable or on PATH.
 func daemonBinary() (string, error) {
-	name := "pdrcloned"
+	name := "bsrcloned"
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
@@ -307,7 +307,7 @@ func daemonCmd() *cobra.Command {
 		}
 		bin, err := daemonBinary()
 		if err != nil {
-			return fmt.Errorf("pdrcloned not found: %w", err)
+			return fmt.Errorf("bsrcloned not found: %w", err)
 		}
 		args := []string{"run"}
 		if g.home != "" {
@@ -329,7 +329,7 @@ func daemonCmd() *cobra.Command {
 				return nil
 			}
 		}
-		return fmt.Errorf("daemon did not come up; run `pdrcloned run -v` to see why")
+		return fmt.Errorf("daemon did not come up; run `bsrcloned run -v` to see why")
 	}}
 	stop := &cobra.Command{Use: "stop", Short: "Stop the daemon", RunE: func(*cobra.Command, []string) error {
 		if _, err := call("daemon.shutdown", nil); err != nil {

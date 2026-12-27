@@ -83,8 +83,13 @@ func TestIncludeOverridesPreset(t *testing.T) {
 
 func TestArchiveAlwaysExcluded(t *testing.T) {
 	c := compile(t, model.Filters{Rules: []model.Rule{{Kind: "include", Pattern: "**"}}}, "")
-	if ok, _ := c.Explain("", ArchiveDir+"/2026-01-01/a.txt"); ok {
-		t.Error("archive folder must never sync")
+	for _, dir := range []string{ArchiveDir, OldArchiveDir} {
+		if ok, _ := c.Explain("", dir+"/2026-01-01/a.txt"); ok {
+			t.Errorf("%s must never sync", dir)
+		}
+		if !IsArchive(dir) || !IsArchive(dir+"/2026-01-01/a.txt") || IsArchive(dir+"x/a.txt") {
+			t.Errorf("IsArchive is wrong for %s", dir)
+		}
 	}
 }
 

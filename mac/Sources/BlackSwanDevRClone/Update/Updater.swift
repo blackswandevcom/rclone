@@ -100,14 +100,14 @@ final class Updater {
 
     nonisolated private static func unpack(_ zip: URL) throws -> URL {
         let fm = FileManager.default
-        let work = fm.temporaryDirectory.appendingPathComponent("pdrclone-update-\(UUID().uuidString)", isDirectory: true)
+        let work = fm.temporaryDirectory.appendingPathComponent("bsrclone-update-\(UUID().uuidString)", isDirectory: true)
         try fm.createDirectory(at: work, withIntermediateDirectories: true)
         let archive = work.appendingPathComponent("update.zip")
         try fm.moveItem(at: zip, to: archive)
         guard runTool("/usr/bin/ditto", ["-x", "-k", archive.path, work.path]) == 0 else {
             throw UpdateError.message(L("Couldn't unzip the update."))
         }
-        let app = work.appendingPathComponent("BlackSwanDev rClone.app")
+        let app = work.appendingPathComponent("BlackSwanDev-rClone.app")
         guard Bundle(url: app)?.bundleIdentifier == "com.pigmentdev.rclone" else {
             throw UpdateError.message(L("The download doesn't look like BlackSwanDev rClone."))
         }

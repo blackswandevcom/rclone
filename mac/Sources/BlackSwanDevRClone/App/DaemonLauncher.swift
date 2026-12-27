@@ -2,11 +2,11 @@ import Foundation
 import RCloneKit
 import ServiceManagement
 
-/// Finds or starts `pdrcloned`:
-///  1. `PDRCLONE_SOCKET` / `PDRCLONE_HOME` → connect only (developer / fake daemon).
-///  2. `--demo` → spawn the bundled daemon as `pdrcloned --demo --socket <tmp>` (screenshots).
+/// Finds or starts `bsrcloned`:
+///  1. `BSRCLONE_SOCKET` / `BSRCLONE_HOME` → connect only (developer / fake daemon).
+///  2. `--demo` → spawn the bundled daemon as `bsrcloned --demo --socket <tmp>` (screenshots).
 ///  3. Default socket; if unreachable register the bundled LaunchAgent with SMAppService,
-///     and if that doesn't bring it up, spawn `Contents/MacOS/pdrcloned` as a child process.
+///     and if that doesn't bring it up, spawn `Contents/MacOS/bsrcloned` as a child process.
 final class DaemonLauncher: @unchecked Sendable {
     static let agentPlist = "com.pigmentdev.rclone.daemon.plist"
     static let agentLabel = "com.pigmentdev.rclone.daemon"
@@ -22,7 +22,7 @@ final class DaemonLauncher: @unchecked Sendable {
     init(arguments: [String] = CommandLine.arguments, environment: [String: String] = ProcessInfo.processInfo.environment) {
         demo = arguments.contains("--demo")
         if demo {
-            let dir = (NSTemporaryDirectory() as NSString).appendingPathComponent("pdrclone-demo-\(getpid())")
+            let dir = (NSTemporaryDirectory() as NSString).appendingPathComponent("bsrclone-demo-\(getpid())")
             try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
             socketPath = (dir as NSString).appendingPathComponent("d.sock")
             overridden = true
@@ -34,7 +34,7 @@ final class DaemonLauncher: @unchecked Sendable {
     }
 
     var bundledDaemon: URL? {
-        let url = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/pdrcloned")
+        let url = Bundle.main.bundleURL.appendingPathComponent("Contents/MacOS/bsrcloned")
         return FileManager.default.isExecutableFile(atPath: url.path) ? url : nil
     }
 
@@ -85,21 +85,21 @@ final class DaemonLauncher: @unchecked Sendable {
     private func spawnChild(extra: [String]) {
         lock.lock(); defer { lock.unlock() }
         if child?.isRunning == true { return }
-        guard let exe = bundledDaemon else { lastNote = "pdrcloned isn't bundled"; return }
+        guard let exe = bundledDaemon else { lastNote = "bsrcloned isn't bundled"; return }
         let p = Process()
         p.executableURL = exe
         p.arguments = extra + ["--socket", socketPath]
         var env = ProcessInfo.processInfo.environment
-        if demo { env["PDRCLONE_HOME"] = (socketPath as NSString).deletingLastPathComponent }
+        if demo { env["BSRCLONE_HOME"] = (socketPath as NSString).deletingLastPathComponent }
         p.environment = env
         p.standardOutput = FileHandle.nullDevice
         p.standardError = FileHandle.nullDevice
         do {
             try p.run()
             child = p
-            lastNote = "Started pdrcloned (pid \(p.processIdentifier))"
+            lastNote = "Started bsrcloned (pid \(p.processIdentifier))"
         } catch {
-            lastNote = "Couldn't start pdrcloned: \(error.localizedDescription)"
+            lastNote = "Couldn't start bsrcloned: \(error.localizedDescription)"
         }
     }
 

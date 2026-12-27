@@ -141,7 +141,7 @@ func (jw *jobWatch) rel(p string) (string, bool) {
 
 // excluded reports whether rel or one of its parents is filtered out.
 func (jw *jobWatch) excluded(rel string, isDir bool) bool {
-	if rel == filters.ArchiveDir || strings.HasPrefix(rel, filters.ArchiveDir+"/") {
+	if filters.IsArchive(rel) {
 		return true
 	}
 	parts := strings.Split(rel, "/")

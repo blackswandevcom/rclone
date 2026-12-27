@@ -47,8 +47,8 @@ jobs:
           CGO_ENABLED: "0"
         run: |
           for t in darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64; do
-            GOOS=${t%/*} GOARCH=${t#*/} go build -o /dev/null ./cmd/pdrcloned
-            GOOS=${t%/*} GOARCH=${t#*/} go build -o /dev/null ./cmd/pdrclone
+            GOOS=${t%/*} GOARCH=${t#*/} go build -o /dev/null ./cmd/bsrcloned
+            GOOS=${t%/*} GOARCH=${t#*/} go build -o /dev/null ./cmd/bsrclone
           done
       - name: CLI smoke test (demo daemon)
         if: runner.os != 'Windows'
@@ -56,11 +56,11 @@ jobs:
         run: |
           go build -o bin/ ./cmd/...
           home=$(mktemp -d)
-          ./bin/pdrcloned --demo --home "$home" &
-          for i in $(seq 1 50); do ./bin/pdrclone --home "$home" status >/dev/null 2>&1 && break; sleep 0.2; done
-          ./bin/pdrclone --home "$home" status
-          ./bin/pdrclone --home "$home" account list
-          ./bin/pdrclone --home "$home" daemon stop
+          ./bin/bsrcloned --demo --home "$home" &
+          for i in $(seq 1 50); do ./bin/bsrclone --home "$home" status >/dev/null 2>&1 && break; sleep 0.2; done
+          ./bin/bsrclone --home "$home" status
+          ./bin/bsrclone --home "$home" account list
+          ./bin/bsrclone --home "$home" daemon stop
 
   release:
     name: release

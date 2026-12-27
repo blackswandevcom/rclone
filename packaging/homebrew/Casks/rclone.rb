@@ -15,8 +15,8 @@ cask "rclone" do
   depends_on macos: :sonoma
   depends_on arch: :arm64
 
-  app "BlackSwanDev rClone.app"
-  binary "#{appdir}/BlackSwanDev rClone.app/Contents/MacOS/pdrclone"
+  app "BlackSwanDev-rClone.app"
+  binary "#{appdir}/BlackSwanDev-rClone.app/Contents/MacOS/bsrclone"
 
   uninstall quit:      "com.pigmentdev.rclone",
             launchctl: "com.pigmentdev.rclone.daemon"
@@ -35,7 +35,7 @@ cask "rclone" do
     BlackSwanDev rClone is not signed with an Apple Developer ID yet.
     If macOS says the app "is damaged" or "can't be opened", run:
 
-      xattr -dr com.apple.quarantine "#{appdir}/BlackSwanDev rClone.app"
+      xattr -dr com.apple.quarantine "#{appdir}/BlackSwanDev-rClone.app"
 
     Or open System Settings > Privacy & Security and click "Open Anyway".
 

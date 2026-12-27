@@ -60,13 +60,13 @@ struct WizardView: View {
         .onAppear {
             job = Job.draft(defaults: model.settings?.defaults)
             if model.accounts.count == 1 { job.accountId = model.accounts[0].id }
-            // Screenshot hook: PDRCLONE_WIZARD_STEP=<step name> jumps to a step with a filled-in draft.
-            if let name = ProcessInfo.processInfo.environment["PDRCLONE_WIZARD_STEP"],
+            // Screenshot hook: BSRCLONE_WIZARD_STEP=<step name> jumps to a step with a filled-in draft.
+            if let name = ProcessInfo.processInfo.environment["BSRCLONE_WIZARD_STEP"],
                let i = steps.firstIndex(where: { "\($0)" == name }) {
                 job.name = "Projects"
                 job.localPath = NSHomeDirectory() + "/Projects"
                 job.remotePath = "Backups/Projects"
-                if let extra = ProcessInfo.processInfo.environment["PDRCLONE_WIZARD_EXTRA"] { extraFolders = extra.split(separator: ":").map { NSHomeDirectory() + "/" + $0 } }
+                if let extra = ProcessInfo.processInfo.environment["BSRCLONE_WIZARD_EXTRA"] { extraFolders = extra.split(separator: ":").map { NSHomeDirectory() + "/" + $0 } }
                 if job.accountId.isEmpty, let a = model.accounts.first { job.accountId = a.id }
                 index = i
             }
@@ -480,7 +480,7 @@ struct PreviewPanel: View {
     @ViewBuilder private func summary(_ r: PreviewResult) -> some View {
         let local = Fmt.path(job.localPath)
         let cloud = cloudName
-        let delVerb = job.deletePolicy == .archive ? L("moved to the .pdrclone-archive folder (kept %d days)", job.archiveRetentionDays) : L("deleted")
+        let delVerb = job.deletePolicy == .archive ? L("moved to the .bsrclone-archive folder (kept %d days)", job.archiveRetentionDays) : L("deleted")
         VStack(alignment: .leading, spacing: 8) {
             Text("If you create this job").font(PDFont.text(13, .semibold)).foregroundStyle(Theme.text)
             Group {

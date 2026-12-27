@@ -3,16 +3,16 @@ import RCloneKit
 import SwiftUI
 
 /// Developer/screenshot hooks driven by environment variables (no effect in normal use):
-///  PDRCLONE_SHOW=dashboard|jobs|job:<id>|accounts|actions|logs|settings|wizard|menu
-///  PDRCLONE_DUMP_ICONS=<dir>   writes the menu bar icon states as PNGs and continues.
+///  BSRCLONE_SHOW=dashboard|jobs|job:<id>|accounts|actions|logs|settings|wizard|menu
+///  BSRCLONE_DUMP_ICONS=<dir>   writes the menu bar icon states as PNGs and continues.
 @MainActor
 enum DebugHooks {
     private static var menuWindow: NSWindow?
 
     static func apply(_ env: AppEnvironment) {
         let e = ProcessInfo.processInfo.environment
-        if let dir = e["PDRCLONE_DUMP_ICONS"] { dumpIcons(to: dir) }
-        guard let show = e["PDRCLONE_SHOW"] else { return }
+        if let dir = e["BSRCLONE_DUMP_ICONS"] { dumpIcons(to: dir) }
+        guard let show = e["BSRCLONE_SHOW"] else { return }
         let r = env.router
         switch show {
         case "jobs": r.selection = .jobs

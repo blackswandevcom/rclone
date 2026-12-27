@@ -14,7 +14,7 @@
 ## Area
 
 - [ ] Core daemon (`core/`)
-- [ ] CLI (`pdrclone`)
+- [ ] CLI (`bsrclone`)
 - [ ] macOS app (`mac/`)
 - [ ] Docs or landing page (`docs/`)
 - [ ] Packaging (`packaging/`, `.github/`)

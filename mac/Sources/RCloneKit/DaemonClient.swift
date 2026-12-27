@@ -1,6 +1,6 @@
 import Foundation
 
-/// JSON-RPC 2.0 client for `pdrcloned` (docs/PROTOCOL.md).
+/// JSON-RPC 2.0 client for `bsrcloned` (docs/PROTOCOL.md).
 /// - Sends `hello` first, then `subscribe`, on every (re)connect.
 /// - Reconnects with exponential backoff (0.25 s → 10 s) until `stop()`.
 /// - All notifications and connection changes arrive on `events`.
@@ -194,10 +194,10 @@ public enum DaemonPaths {
 
     public static var defaultSocket: String { appSupport.appendingPathComponent("daemon.sock").path }
 
-    /// `PDRCLONE_SOCKET` wins, then `PDRCLONE_HOME/daemon.sock`, then the default.
+    /// `BSRCLONE_SOCKET` wins, then `BSRCLONE_HOME/daemon.sock`, then the default.
     public static func resolveSocket(environment: [String: String] = ProcessInfo.processInfo.environment) -> (path: String, overridden: Bool) {
-        if let s = environment["PDRCLONE_SOCKET"], !s.isEmpty { return ((s as NSString).expandingTildeInPath, true) }
-        if let h = environment["PDRCLONE_HOME"], !h.isEmpty {
+        if let s = environment["BSRCLONE_SOCKET"] ?? environment["PDRCLONE_SOCKET"], !s.isEmpty { return ((s as NSString).expandingTildeInPath, true) }
+        if let h = environment["BSRCLONE_HOME"] ?? environment["PDRCLONE_HOME"], !h.isEmpty {
             return (((h as NSString).expandingTildeInPath as NSString).appendingPathComponent("daemon.sock"), true)
         }
         return (defaultSocket, false)

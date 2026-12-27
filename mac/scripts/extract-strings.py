@@ -16,7 +16,7 @@ def keys():
             src = open(os.path.join(d, f), encoding="utf-8").read()
             for m in CALL.finditer(src):
                 k = m.group(1)
-                if not re.search(r"[A-Za-z]", k) or "\\(" in k or k.startswith(("http", "x-apple", "pdrclone")):
+                if not re.search(r"[A-Za-z]", k) or "\\(" in k or k.startswith(("http", "x-apple", "bsrclone")):
                     continue
                 found.add(k.replace('\\"', '"').replace("\\n", "\n"))
     return found

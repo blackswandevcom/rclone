@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Fake pdrcloned for developing/testing the macOS app without the Go daemon.
+"""Fake bsrcloned for developing/testing the macOS app without the Go daemon.
 
 Speaks docs/PROTOCOL.md: newline-delimited JSON-RPC 2.0 over a unix socket.
 Stdlib only.
 
     python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock            # demo data, two jobs syncing
     python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock --idle     # nothing running (RSS measurement)
-    PDRCLONE_SOCKET=/tmp/pdr.sock "mac/dist/BlackSwanDev rClone.app/Contents/MacOS/BlackSwanDevRClone"
+    BSRCLONE_SOCKET=/tmp/pdr.sock "mac/dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone"
 """
 import argparse
 import asyncio
@@ -479,7 +479,7 @@ class Server:
         if method == "diag.bundle":
             with zipfile.ZipFile(p["dest"], "w") as z:
                 z.writestr("logs.txt", "\n".join(json.dumps(l) for l in st.logs))
-                z.writestr("versions.txt", "pdrcloned 0.1.0-fake\nrclone v1.75.0\n")
+                z.writestr("versions.txt", "bsrcloned 0.1.0-fake\nrclone v1.75.0\n")
             return {"path": p["dest"]}
         # settings
         if method == "settings.get":
@@ -539,7 +539,7 @@ class Server:
         os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
         server = await asyncio.start_unix_server(self.handle, path=self.path)
         os.chmod(self.path, 0o600)
-        print(f"fake pdrcloned listening on {self.path}", file=sys.stderr, flush=True)
+        print(f"fake bsrcloned listening on {self.path}", file=sys.stderr, flush=True)
         asyncio.ensure_future(self.ticker())
         async with server:
             await server.serve_forever()
@@ -560,10 +560,10 @@ class RPCError(Exception):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--socket", default=os.environ.get("PDRCLONE_SOCKET", "/tmp/pdrclone-fake.sock"))
+    ap.add_argument("--socket", default=os.environ.get("BSRCLONE_SOCKET", "/tmp/bsrclone-fake.sock"))
     ap.add_argument("--idle", action="store_true", help="start with no running jobs")
     ap.add_argument("--no-loop", action="store_true", help="don't restart demo runs after they finish")
-    ap.add_argument("--demo", action="store_true", help="accepted for pdrcloned compatibility")
+    ap.add_argument("--demo", action="store_true", help="accepted for bsrcloned compatibility")
     a = ap.parse_args()
     srv = Server(a.socket, a.idle, not a.no_loop)
     try:

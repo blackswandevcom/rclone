@@ -4,7 +4,7 @@
 # only show the installed app (the .zip and .dmg stay).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-APP_NAME="BlackSwanDev rClone.app"
+APP_NAME="BlackSwanDev-rClone.app"
 DEST="/Applications/$APP_NAME"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
 
@@ -14,13 +14,14 @@ osascript -e 'quit app id "com.pigmentdev.rclone"' >/dev/null 2>&1 || true
 sleep 1
 pkill -x BlackSwanDevRClone 2>/dev/null || true
 pkill -x PigmentDevRClone 2>/dev/null || true
-pkill -x pdrcloned 2>/dev/null || true
-for _ in $(seq 1 20); do pgrep -x pdrcloned >/dev/null || pgrep -x BlackSwanDevRClone >/dev/null || break; sleep 0.5; done
+pkill -x bsrcloned 2>/dev/null || true
+pkill -x pdrcloned 2>/dev/null || true # its name before beta.19
+for _ in $(seq 1 20); do pgrep -x bsrcloned >/dev/null || pgrep -x BlackSwanDevRClone >/dev/null || break; sleep 0.5; done
 
-rm -rf "$DEST" "/Applications/PigmentDev rClone.app" # the app's name before beta.16
+rm -rf "$DEST" "/Applications/PigmentDev rClone.app" "/Applications/BlackSwanDev rClone.app" # earlier names
 ditto "dist/$APP_NAME" "$DEST"
 # A daemon respawned during the copy would keep running the old binary.
-pkill -x pdrcloned 2>/dev/null || true
+pkill -x bsrcloned 2>/dev/null || true
 xattr -dr com.apple.quarantine "$DEST" 2>/dev/null || true
 "$LSREGISTER" -u "$PWD/dist/$APP_NAME" 2>/dev/null || true
 rm -rf "dist/$APP_NAME"

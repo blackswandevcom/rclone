@@ -39,8 +39,8 @@ final class FramingTests: XCTestCase {
     }
 
     func testSocketResolution() {
-        XCTAssertEqual(DaemonPaths.resolveSocket(environment: ["PDRCLONE_SOCKET": "/tmp/x.sock"]).path, "/tmp/x.sock")
-        XCTAssertEqual(DaemonPaths.resolveSocket(environment: ["PDRCLONE_HOME": "/tmp/h"]).path, "/tmp/h/daemon.sock")
+        XCTAssertEqual(DaemonPaths.resolveSocket(environment: ["BSRCLONE_SOCKET": "/tmp/x.sock"]).path, "/tmp/x.sock")
+        XCTAssertEqual(DaemonPaths.resolveSocket(environment: ["BSRCLONE_HOME": "/tmp/h"]).path, "/tmp/h/daemon.sock")
         let def = DaemonPaths.resolveSocket(environment: [:])
         XCTAssertFalse(def.overridden)
         XCTAssertTrue(def.path.hasSuffix("Library/Application Support/PigmentDev rClone/daemon.sock"))

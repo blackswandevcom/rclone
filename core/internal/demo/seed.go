@@ -146,10 +146,10 @@ func Seed(p paths.Paths) error {
 		path  string
 	}
 	lines := []ll{
-		{26 * time.Hour, "notice", "", "", "pdrcloned started (pid 412, darwin/arm64)", ""},
+		{26 * time.Hour, "notice", "", "", "bsrcloned started (pid 412, darwin/arm64)", ""},
 		{26 * time.Hour, "notice", JobProjects, "run_p0a1b2", `Started full sync of "Projects" (schedule)`, ""},
 		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Copied (new)", "studio-site/assets/hero.webp"},
-		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Moved into archive .pdrclone-archive/" + ago(26*time.Hour).Format("2006-01-02"), "old/landing-v1.fig"},
+		{26 * time.Hour, "info", JobProjects, "run_p0a1b2", "Moved into archive .bsrclone-archive/" + ago(26*time.Hour).Format("2006-01-02"), "old/landing-v1.fig"},
 		{26 * time.Hour, "notice", JobProjects, "run_p0a1b2", `Finished "Projects": 512 file(s), 2.0 GiB, 3 deleted, 0 conflict(s) in 4m0s`, ""},
 		{9 * time.Hour, "notice", JobWebsite, "run_s0c3d4", `Started full sync of "Website backups" (schedule)`, ""},
 		{9 * time.Hour, "error", JobWebsite, "run_s0c3d4", `Failed "Website backups": too many deletes: 1311 of 1410 files (92%) would be deleted, limit is 25%`, ""},

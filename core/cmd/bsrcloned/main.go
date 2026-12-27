@@ -1,4 +1,4 @@
-// Command pdrcloned is the BlackSwanDev rClone sync daemon.
+// Command bsrcloned is the BlackSwanDev rClone sync daemon.
 package main
 
 import (
@@ -28,7 +28,7 @@ type flags struct {
 func main() {
 	var f flags
 	root := &cobra.Command{
-		Use:           "pdrcloned",
+		Use:           "bsrcloned",
 		Short:         "BlackSwanDev rClone sync daemon",
 		Version:       version.Version,
 		SilenceUsage:  true,
@@ -36,8 +36,8 @@ func main() {
 		RunE:          func(cmd *cobra.Command, _ []string) error { return run(f) },
 	}
 	pf := root.PersistentFlags()
-	pf.StringVar(&f.socket, "socket", "", "socket path (or named pipe on Windows); env PDRCLONE_SOCKET")
-	pf.StringVar(&f.home, "home", "", "data directory override; env PDRCLONE_HOME")
+	pf.StringVar(&f.socket, "socket", "", "socket path (or named pipe on Windows); env BSRCLONE_SOCKET")
+	pf.StringVar(&f.home, "home", "", "data directory override; env BSRCLONE_HOME")
 	pf.BoolVar(&f.demo, "demo", false, "run with simulated accounts, jobs and progress (no network, temp data dir)")
 	pf.StringVar(&f.logLevel, "log-level", "", "debug|info|notice (default from settings)")
 	pf.BoolVarP(&f.verbose, "verbose", "v", false, "mirror log lines to stderr")
@@ -66,7 +66,7 @@ func main() {
 		}},
 	)
 	if err := root.Execute(); err != nil {
-		fmt.Fprintln(os.Stderr, "pdrcloned:", err)
+		fmt.Fprintln(os.Stderr, "bsrcloned:", err)
 		os.Exit(1)
 	}
 }
@@ -76,7 +76,7 @@ func run(f flags) error {
 		debug.SetMemoryLimit(int64(f.memoryMB) << 20)
 	}
 	var tmpHome string
-	if f.demo && f.home == "" && os.Getenv("PDRCLONE_HOME") == "" {
+	if f.demo && f.home == "" && os.Getenv("BSRCLONE_HOME") == "" && os.Getenv("PDRCLONE_HOME") == "" {
 		dir, err := os.MkdirTemp("", "pdr-demo")
 		if err != nil {
 			return err
@@ -114,7 +114,7 @@ func run(f flags) error {
 	defer cancel()
 	if f.demo {
 		go demo.Loop(ctx, d, eng)
-		fmt.Fprintf(os.Stderr, "pdrcloned demo mode: data %s, socket %s\n", filepath.Clean(p.DataDir), p.Socket)
+		fmt.Fprintf(os.Stderr, "bsrcloned demo mode: data %s, socket %s\n", filepath.Clean(p.DataDir), p.Socket)
 	}
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)

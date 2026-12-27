@@ -1,17 +1,17 @@
-# GoReleaser config for the daemon (pdrcloned) and CLI (pdrclone).
+# GoReleaser config for the daemon (bsrcloned) and CLI (bsrclone).
 # Run from core/:  goreleaser release --clean   (CI: .github/workflows/daemon.yml)
 version: 2
 
-project_name: pdrclone
+project_name: bsrclone
 
 before:
   hooks:
     - go mod download
 
 builds:
-  - id: pdrcloned
-    main: ./cmd/pdrcloned
-    binary: pdrcloned
+  - id: bsrcloned
+    main: ./cmd/bsrcloned
+    binary: bsrcloned
     env: [CGO_ENABLED=0]
     goos: [darwin, linux, windows]
     goarch: [amd64, arm64]
@@ -23,9 +23,9 @@ builds:
       - -s -w
       - -X github.com/blackswandevcom/rclone/core/internal/version.Version={{ .Version }}
       - -X github.com/blackswandevcom/rclone/core/internal/version.Commit={{ .ShortCommit }}
-  - id: pdrclone
-    main: ./cmd/pdrclone
-    binary: pdrclone
+  - id: bsrclone
+    main: ./cmd/bsrclone
+    binary: bsrclone
     env: [CGO_ENABLED=0]
     goos: [darwin, linux, windows]
     goarch: [amd64, arm64]
@@ -40,23 +40,23 @@ builds:
 
 archives:
   - id: default
-    ids: [pdrcloned, pdrclone]
-    name_template: "pdrclone_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    ids: [bsrcloned, bsrclone]
+    name_template: "bsrclone_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
     formats: [tar.gz]
     format_overrides:
       - goos: windows
         formats: [zip]
     files:
       - README.md
-      - src: packaging/linux/pdrcloned.service
+      - src: packaging/linux/bsrcloned.service
         strip_parent: true
       - src: packaging/macos/com.pigmentdev.rclone.daemon.plist
         strip_parent: true
 
 nfpms:
   - id: packages
-    package_name: pdrclone
-    ids: [pdrcloned, pdrclone]
+    package_name: bsrclone
+    ids: [bsrcloned, bsrclone]
     vendor: BlackSwanDev
     homepage: https://blackswandev.com/rclone/
     maintainer: BlackSwanDev <support@blackswandev.com>
@@ -64,9 +64,13 @@ nfpms:
     license: MIT
     formats: [deb, rpm]
     bindir: /usr/bin
+    # The package was called pdrclone before beta.19.
+    replaces: [pdrclone]
+    conflicts: [pdrclone]
+    provides: [pdrclone]
     contents:
-      - src: packaging/linux/pdrcloned.service
-        dst: /usr/lib/systemd/user/pdrcloned.service
+      - src: packaging/linux/bsrcloned.service
+        dst: /usr/lib/systemd/user/bsrcloned.service
     scripts:
       postinstall: packaging/linux/postinstall.sh
 
@@ -86,7 +90,7 @@ release:
   github:
     owner: blackswandevcom
     name: rclone
-  name_template: "pdrclone {{ .Version }}"
+  name_template: "bsrclone {{ .Version }}"
   draft: false
   prerelease: false
   make_latest: "true"

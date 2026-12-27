@@ -467,7 +467,7 @@ func topFolders(ctx context.Context, fsrc fs.Fs, spec RunSpec) []string {
 		if excluded, _ := spec.Filter.ExcludesDir(name); excluded {
 			continue
 		}
-		if name == filters.ArchiveDir || hasMarker(spec, name) {
+		if filters.IsArchive(name) || hasMarker(spec, name) {
 			continue
 		}
 		out = append(out, name)

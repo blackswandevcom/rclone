@@ -109,11 +109,11 @@ struct AddAccountFlow: View {
         .task {
             if model.providers.isEmpty { await model.refreshProviders() }
             if let r = reconnect, phase == .pick { await startReconnect(r) }
-            // Screenshot hook: PDRCLONE_ADD_PROVIDER=<id> opens that provider's form (PDRCLONE_ADD_ADVANCED=1 expands it).
+            // Screenshot hook: BSRCLONE_ADD_PROVIDER=<id> opens that provider's form (BSRCLONE_ADD_ADVANCED=1 expands it).
             let env = ProcessInfo.processInfo.environment
-            if reconnect == nil, phase == .pick, let id = env["PDRCLONE_ADD_PROVIDER"], let p = model.provider(id) {
+            if reconnect == nil, phase == .pick, let id = env["BSRCLONE_ADD_PROVIDER"], let p = model.provider(id) {
                 choose(p)
-                showAdvanced = env["PDRCLONE_ADD_ADVANCED"] == "1"
+                showAdvanced = env["BSRCLONE_ADD_ADVANCED"] == "1"
             }
         }
         .onDisappear { poll?.cancel() }
@@ -537,7 +537,7 @@ struct AccountsView: View {
                 }
             }
         }
-        .onAppear { if ProcessInfo.processInfo.environment["PDRCLONE_ADD_PROVIDER"] != nil { adding = true } }
+        .onAppear { if ProcessInfo.processInfo.environment["BSRCLONE_ADD_PROVIDER"] != nil { adding = true } }
         .sheet(isPresented: $adding) {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Add an account").font(PDFont.display(22, .black)).foregroundStyle(Theme.text)

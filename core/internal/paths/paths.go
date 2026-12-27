@@ -18,17 +18,17 @@ type Paths struct {
 	ConfigDir string // jobs.json, accounts.json, settings.json, rclone.conf
 	DataDir   string // sqlite db, bisync workdirs, logs
 	Socket    string // unix socket path or windows pipe name
-	Override  bool   // PDRCLONE_HOME (or --home) is in effect
+	Override  bool   // BSRCLONE_HOME (or --home) is in effect
 }
 
-// Resolve computes paths honouring home (flag), PDRCLONE_HOME and
-// PDRCLONE_SOCKET / socket (flag). Empty arguments mean "not given".
+// Resolve computes paths honouring home (flag), BSRCLONE_HOME and
+// BSRCLONE_SOCKET / socket (flag). Empty arguments mean "not given".
 func Resolve(home, socket string) (Paths, error) {
 	if home == "" {
-		home = os.Getenv("PDRCLONE_HOME")
+		home = env("BSRCLONE_HOME", "PDRCLONE_HOME")
 	}
 	if socket == "" {
-		socket = os.Getenv("PDRCLONE_SOCKET")
+		socket = env("BSRCLONE_SOCKET", "PDRCLONE_SOCKET")
 	}
 	var p Paths
 	if home != "" {
@@ -48,6 +48,26 @@ func Resolve(home, socket string) (Paths, error) {
 		p.Socket = socket
 	}
 	return p, nil
+}
+
+// env reads name, falling back to the variable's name before beta.19.
+func env(name, old string) string {
+	if v := os.Getenv(name); v != "" {
+		return v
+	}
+	return os.Getenv(old)
+}
+
+// dirIn returns base/bsrclone, or base/pdrclone (the name before beta.19)
+// when only that one exists, so an upgrade keeps its jobs and accounts.
+func dirIn(base string) string {
+	dir, old := filepath.Join(base, "bsrclone"), filepath.Join(base, "pdrclone")
+	if _, err := os.Stat(dir); os.IsNotExist(err) {
+		if fi, err := os.Stat(old); err == nil && fi.IsDir() {
+			return old
+		}
+	}
+	return dir
 }
 
 // Ensure creates the directories with 0700 permissions.
@@ -77,7 +97,7 @@ func pipeName() string {
 	if u, err := user.Current(); err == nil {
 		name = filepath.Base(u.Username)
 	}
-	return `\\.\pipe\pdrclone-` + name
+	return `\\.\pipe\bsrclone-` + name
 }
 
 func osDefaults() (Paths, error) {
@@ -105,10 +125,10 @@ func osDefaults() (Paths, error) {
 		if data == "" {
 			data = filepath.Join(home, ".local", "share")
 		}
-		sock := filepath.Join(home, ".local", "state", "pdrclone", "daemon.sock")
+		sock := filepath.Join(home, ".local", "state", "bsrclone", "daemon.sock")
 		if rt := os.Getenv("XDG_RUNTIME_DIR"); rt != "" {
-			sock = filepath.Join(rt, "pdrclone", "daemon.sock")
+			sock = filepath.Join(rt, "bsrclone", "daemon.sock")
 		}
-		return Paths{ConfigDir: filepath.Join(cfg, "pdrclone"), DataDir: filepath.Join(data, "pdrclone"), Socket: sock}, nil
+		return Paths{ConfigDir: dirIn(cfg), DataDir: dirIn(data), Socket: sock}, nil
 	}
 }

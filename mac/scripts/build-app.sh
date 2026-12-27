@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# Builds "dist/BlackSwanDev rClone.app" (+ zip, optional .sig, DMG) from the SwiftPM package.
+# Builds "dist/BlackSwanDev-rClone.app" (+ zip, optional .sig, DMG) from the SwiftPM package.
 #   UNIVERSAL=1        build arm64 + x86_64 (app via SwiftPM, daemon via go + lipo)
 #   SIGN_IDENTITY=...  code-signing identity (default: ad-hoc "-")
 #   NO_DMG=1           skip the DMG
-#   NO_DAEMON=1        don't build/embed pdrcloned
+#   NO_DAEMON=1        don't build/embed bsrcloned
 #   CONFIG=debug       swift build configuration (default release)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO="$(cd "$ROOT/.." && pwd)"
-APP_NAME="BlackSwanDev rClone"
+APP_NAME="BlackSwanDev-rClone"
 EXE="BlackSwanDevRClone"
 DIST="$ROOT/dist"
 APP="$DIST/$APP_NAME.app"
@@ -61,12 +61,12 @@ else
 fi
 rm -rf "$ICON_TMP"
 
-# Daemon and CLI: build ../core/cmd/{pdrcloned,pdrclone} with Go (if available) into Contents/MacOS/.
+# Daemon and CLI: build ../core/cmd/{bsrcloned,bsrclone} with Go (if available) into Contents/MacOS/.
 if [ "${NO_DAEMON:-0}" != "1" ]; then
-    if command -v go >/dev/null 2>&1 && [ -d "$REPO/core/cmd/pdrcloned" ] && ls "$REPO/core/cmd/pdrcloned"/*.go >/dev/null 2>&1; then
+    if command -v go >/dev/null 2>&1 && [ -d "$REPO/core/cmd/bsrcloned" ] && ls "$REPO/core/cmd/bsrcloned"/*.go >/dev/null 2>&1; then
         GO_TMP="$(mktemp -d)"
         GO_LDFLAGS="-s -w -X github.com/blackswandevcom/rclone/core/internal/version.Version=${V:-0.0.0}"
-        for bin in pdrcloned pdrclone; do
+        for bin in bsrcloned bsrclone; do
             OUTS=()
             ok=1
             for ga in "${GOARCHES[@]}"; do
@@ -86,7 +86,7 @@ if [ "${NO_DAEMON:-0}" != "1" ]; then
         done
         rm -rf "$GO_TMP"
     else
-        echo "note: skipping pdrcloned (go not found or core/cmd/pdrcloned has no sources yet)"
+        echo "note: skipping bsrcloned (go not found or core/cmd/bsrcloned has no sources yet)"
     fi
 fi
 
@@ -99,11 +99,11 @@ fi
 
 # Sign inside-out: nested executables first, then the bundle (no --deep).
 SIGN="${SIGN_IDENTITY:--}"
-if [ -f "$APP/Contents/MacOS/pdrcloned" ]; then
-    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.daemon --sign "$SIGN" "$APP/Contents/MacOS/pdrcloned"
+if [ -f "$APP/Contents/MacOS/bsrcloned" ]; then
+    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.daemon --sign "$SIGN" "$APP/Contents/MacOS/bsrcloned"
 fi
-if [ -f "$APP/Contents/MacOS/pdrclone" ]; then
-    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.cli --sign "$SIGN" "$APP/Contents/MacOS/pdrclone"
+if [ -f "$APP/Contents/MacOS/bsrclone" ]; then
+    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.cli --sign "$SIGN" "$APP/Contents/MacOS/bsrclone"
 fi
 codesign --force --options runtime --timestamp=none --entitlements Resources/BlackSwanDevRClone.entitlements --sign "$SIGN" "$APP"
 codesign --verify --strict --verbose=1 "$APP" 2>&1 | tail -1
@@ -120,4 +120,4 @@ if [ "${NO_DMG:-0}" != "1" ]; then "$ROOT/scripts/make-dmg.sh"; fi
 
 echo "Built $APP (signed with: ${SIGN})"
 lipo -info "$APP/Contents/MacOS/$EXE"
-[ -f "$APP/Contents/MacOS/pdrcloned" ] && lipo -info "$APP/Contents/MacOS/pdrcloned" || true
+[ -f "$APP/Contents/MacOS/bsrcloned" ] && lipo -info "$APP/Contents/MacOS/bsrcloned" || true

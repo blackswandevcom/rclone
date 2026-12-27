@@ -83,7 +83,7 @@ func ServicePath() (string, error) {
 		if cfg == "" {
 			cfg = filepath.Join(home, ".config")
 		}
-		return filepath.Join(cfg, "systemd", "user", "pdrcloned.service"), nil
+		return filepath.Join(cfg, "systemd", "user", "bsrcloned.service"), nil
 	}
 	return "", nil
 }
@@ -110,10 +110,11 @@ func Install(program string) (string, error) {
 		}
 		return p, nil
 	case "linux":
+		removeOldUnit(p)
 		if err := writeFile(p, SystemdUnit(program)); err != nil {
 			return "", err
 		}
-		for _, args := range [][]string{{"--user", "daemon-reload"}, {"--user", "enable", "--now", "pdrcloned.service"}} {
+		for _, args := range [][]string{{"--user", "daemon-reload"}, {"--user", "enable", "--now", "bsrcloned.service"}} {
 			if out, err := exec.Command("systemctl", args...).CombinedOutput(); err != nil {
 				return p, fmt.Errorf("systemctl %v: %v: %s", args, err, out)
 			}
@@ -141,7 +142,8 @@ func Uninstall() (string, error) {
 		_ = exec.Command("launchctl", "bootout", fmt.Sprintf("gui/%d/%s", os.Getuid(), Label)).Run()
 		return p, removeIfExists(p)
 	case "linux":
-		_ = exec.Command("systemctl", "--user", "disable", "--now", "pdrcloned.service").Run()
+		_ = exec.Command("systemctl", "--user", "disable", "--now", "bsrcloned.service").Run()
+		removeOldUnit(p)
 		err := removeIfExists(p)
 		_ = exec.Command("systemctl", "--user", "daemon-reload").Run()
 		return p, err
@@ -153,6 +155,14 @@ func Uninstall() (string, error) {
 		return "task scheduler", nil
 	}
 	return "", fmt.Errorf("uninstall is not supported on %s", runtime.GOOS)
+}
+
+// removeOldUnit stops the service under its name before beta.19, so two
+// daemons never run on the same data. unit is the path of the current one.
+func removeOldUnit(unit string) {
+	const old = "pdrcloned.service"
+	_ = exec.Command("systemctl", "--user", "disable", "--now", old).Run()
+	_ = os.Remove(filepath.Join(filepath.Dir(unit), old))
 }
 
 func writeFile(p, content string) error {

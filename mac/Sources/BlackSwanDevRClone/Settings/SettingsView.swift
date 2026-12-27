@@ -25,7 +25,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
 struct SettingsView: View {
     var embedded = false
     @Environment(AppModel.self) private var model
-    @State private var tab: SettingsTab = ProcessInfo.processInfo.environment["PDRCLONE_SETTINGS_TAB"].flatMap { SettingsTab(rawValue: $0) } ?? .general
+    @State private var tab: SettingsTab = ProcessInfo.processInfo.environment["BSRCLONE_SETTINGS_TAB"].flatMap { SettingsTab(rawValue: $0) } ?? .general
     @State private var draft = DaemonSettings()
     @State private var loaded = false
     @State private var saveTask: Task<Void, Never>?
@@ -526,7 +526,7 @@ struct AdvancedSettings: View {
                     .font(PDFont.text(12.5))
                 }
                 row2("Socket", launcher.socketPath)
-                row2("Startup", launcher.demo ? "Demo daemon" : launcher.overridden ? "External (PDRCLONE_SOCKET)" : agentText)
+                row2("Startup", launcher.demo ? "Demo daemon" : launcher.overridden ? "External (BSRCLONE_SOCKET)" : agentText)
                 if !launcher.lastNote.isEmpty { row2("Last action", launcher.lastNote) }
             }
             RcloneEngineGroup()
@@ -583,7 +583,7 @@ struct AdvancedSettings: View {
 
     private func exportConfig() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "pdrclone-config.json"
+        panel.nameFieldStringValue = "bsrclone-config.json"
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         Task {
@@ -628,7 +628,7 @@ struct AboutSettings: View {
                     Text("BlackSwanDev rClone").font(PDFont.display(26, .black)).foregroundStyle(Theme.text)
                     Text("Version \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"))")
                         .font(PDFont.text(13)).foregroundStyle(Theme.textSecondary)
-                    if let h = model.hello { Text("pdrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion) · \(h.os)/\(h.arch)").font(PDFont.mono(11, .medium)).foregroundStyle(Theme.textMuted) }
+                    if let h = model.hello { Text("bsrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion) · \(h.os)/\(h.arch)").font(PDFont.mono(11, .medium)).foregroundStyle(Theme.textMuted) }
                 }
             }
             .padding(22).frame(maxWidth: .infinity, alignment: .leading).pdGlass(radius: Theme.cardRadius)
@@ -642,7 +642,7 @@ struct AboutSettings: View {
             }
             SettingsGroup(title: "Licenses") {
                 license("BlackSwanDev rClone", "MIT License · © 2026 BlackSwanDev")
-                license("rclone", "MIT License · © Nick Craig-Wood and contributors — the sync engine inside pdrcloned")
+                license("rclone", "MIT License · © Nick Craig-Wood and contributors — the sync engine inside bsrcloned")
                 license("Red Hat Display, Text & Mono", "SIL Open Font License 1.1 · © Red Hat, Inc.")
                 Text("Free and open source. No telemetry, no accounts, no ads.").font(PDFont.text(12)).foregroundStyle(Theme.textMuted)
             }

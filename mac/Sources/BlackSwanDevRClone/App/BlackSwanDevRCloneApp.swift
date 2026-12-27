@@ -146,11 +146,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-/// `pdrclone://job/<id>`, `pdrclone://actions`, `pdrclone://add`, `pdrclone://logs`, `pdrclone://settings`.
+/// `bsrclone://job/<id>`, `bsrclone://actions`, `bsrclone://add`, `bsrclone://logs`, `bsrclone://settings`.
 @MainActor
 enum DeepLink {
     static func handle(_ url: URL) {
-        guard url.scheme == "pdrclone" else { return }
+        guard url.scheme == "bsrclone" || url.scheme == "pdrclone" else { return }
         let r = AppEnvironment.shared.router
         let host = url.host ?? ""
         let parts = url.pathComponents.filter { $0 != "/" }

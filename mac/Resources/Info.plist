@@ -50,7 +50,7 @@
 			<key>CFBundleURLName</key>
 			<string>com.pigmentdev.rclone</string>
 			<key>CFBundleURLSchemes</key>
-			<array><string>pdrclone</string></array>
+			<array><string>bsrclone</string><string>pdrclone</string></array>
 		</dict>
 	</array>
 	<key>PDRClonePublicEDKey</key>

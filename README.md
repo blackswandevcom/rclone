@@ -28,7 +28,7 @@
   </picture>
 </p>
 
-BlackSwanDev rClone is a free, open-source macOS app that keeps chosen folders on your Mac in sync with cloud and server storage, with one-way or two-way sync, schedules, and exclusions for `.git`, `node_modules` and other folders you don't want in the cloud. The sync engine is [rclone](https://rclone.org), embedded as a Go library. Windows and Linux get the sync daemon and the `pdrclone` CLI.
+BlackSwanDev rClone is a free, open-source macOS app that keeps chosen folders on your Mac in sync with cloud and server storage, with one-way or two-way sync, schedules, and exclusions for `.git`, `node_modules` and other folders you don't want in the cloud. The sync engine is [rclone](https://rclone.org), embedded as a Go library. Windows and Linux get the sync daemon and the `bsrclone` CLI.
 
 Features, screenshots, documentation and FAQs are on the **[product page](https://blackswandev.com/rclone/)**.
 
@@ -38,12 +38,12 @@ Features, screenshots, documentation and FAQs are on the **[product page](https:
 brew install --cask amirhp-com/tap/rclone
 ```
 
-Or download the [DMG](https://github.com/blackswandevcom/rclone/releases/latest/download/BlackSwanDev-rClone.dmg). The CLI and daemon alone (macOS, Linux): `brew install amirhp-com/tap/pdrclone`. Linux and Windows archives are on the [Releases](https://github.com/blackswandevcom/rclone/releases/latest) page.
+Or download the [DMG](https://github.com/blackswandevcom/rclone/releases/latest/download/BlackSwanDev-rClone.dmg). The CLI and daemon alone (macOS, Linux): `brew install amirhp-com/tap/bsrclone`. Linux and Windows archives are on the [Releases](https://github.com/blackswandevcom/rclone/releases/latest) page.
 
 The app is not signed with an Apple Developer ID yet. If macOS says it can't be opened, run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/BlackSwanDev rClone.app"
+xattr -dr com.apple.quarantine "/Applications/BlackSwanDev-rClone.app"
 ```
 
 ## Build from source

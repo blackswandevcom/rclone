@@ -1,17 +1,17 @@
 # BlackSwanDev rClone — daemon IPC protocol (v1)
 
-The daemon `pdrcloned` and every client (the macOS app, the `pdrclone` CLI) talk over one local socket using **newline-delimited JSON-RPC 2.0** (one JSON object per line, UTF-8, `\n` terminated).
+The daemon `bsrcloned` and every client (the macOS app, the `bsrclone` CLI) talk over one local socket using **newline-delimited JSON-RPC 2.0** (one JSON object per line, UTF-8, `\n` terminated).
 
 ## Transport
 
 | OS | Endpoint |
 |---|---|
 | macOS | `~/Library/Application Support/PigmentDev rClone/daemon.sock` |
-| Linux | `$XDG_RUNTIME_DIR/pdrclone/daemon.sock`, else `~/.local/state/pdrclone/daemon.sock` |
-| Windows | named pipe `\\.\pipe\pdrclone-<username>` |
+| Linux | `$XDG_RUNTIME_DIR/bsrclone/daemon.sock`, else `~/.local/state/bsrclone/daemon.sock` |
+| Windows | named pipe `\\.\pipe\bsrclone-<username>` |
 
-- Socket file mode `0600`, parent dir `0700`. Override with env `PDRCLONE_SOCKET` or flag `--socket`.
-- Data dir (config, db, logs, bisync workdirs): macOS `~/Library/Application Support/PigmentDev rClone/`, Linux `~/.config/pdrclone/` (data in `~/.local/share/pdrclone/`), Windows `%APPDATA%\PigmentDev rClone\`. Override with env `PDRCLONE_HOME` (everything goes under it; used by tests and demo mode).
+- Socket file mode `0600`, parent dir `0700`. Override with env `BSRCLONE_SOCKET` or flag `--socket`.
+- Data dir (config, db, logs, bisync workdirs): macOS `~/Library/Application Support/PigmentDev rClone/`, Linux `~/.config/bsrclone/` (data in `~/.local/share/bsrclone/`), Windows `%APPDATA%\PigmentDev rClone\`. Override with env `BSRCLONE_HOME` (everything goes under it; used by tests and demo mode).
 - First message from a client MUST be `hello`. The daemon rejects anything else with error `-32001`.
 
 ## Envelope

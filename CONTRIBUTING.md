@@ -38,13 +38,13 @@ go build ./cmd/...
 go test ./... -race
 ```
 
-This builds `pdrcloned` (the daemon) and `pdrclone` (the CLI). To run a daemon against a throwaway data folder, so it does not touch your real setup:
+This builds `bsrcloned` (the daemon) and `bsrclone` (the CLI). To run a daemon against a throwaway data folder, so it does not touch your real setup:
 
 ```sh
-PDRCLONE_HOME="$(mktemp -d)" go run ./cmd/pdrcloned
+BSRCLONE_HOME="$(mktemp -d)" go run ./cmd/bsrcloned
 ```
 
-Point the CLI at the same folder with the same `PDRCLONE_HOME` value.
+Point the CLI at the same folder with the same `BSRCLONE_HOME` value.
 
 ### Build the Mac app
 
@@ -53,7 +53,7 @@ cd mac
 scripts/build-app.sh
 ```
 
-The script builds the Swift package, builds and embeds the daemon into `Contents/MacOS`, ad-hoc signs the bundle, and writes it to `mac/dist/`. Open the result with `open "dist/BlackSwanDev rClone.app"`.
+The script builds the Swift package, builds and embeds the daemon into `Contents/MacOS`, ad-hoc signs the bundle, and writes it to `mac/dist/`. Open the result with `open "dist/BlackSwanDev-rClone.app"`.
 
 For quick iterations on Swift code, `swift build` inside `mac/` is enough. The app needs a running daemon; the build script's embedded one is used by default.
 
@@ -67,7 +67,7 @@ rclone/
 │  ├─ workflows/              # ci.yml, release-mac.yml, release-daemon.yml, pages.yml
 │  └─ ISSUE_TEMPLATE/         # bug, feature and provider request forms
 ├─ core/                      # Go module github.com/blackswandevcom/rclone/core
-│  ├─ cmd/pdrcloned  cmd/pdrclone
+│  ├─ cmd/bsrcloned  cmd/bsrclone
 │  ├─ internal/{api,config,accounts,jobs,engine,watch,sched,policy,store,platform,filters,dedupe,diag}
 │  ├─ backends.go             # explicit rclone backend imports
 │  ├─ .goreleaser.yaml        # Windows/Linux/macOS archives, deb/rpm, systemd unit

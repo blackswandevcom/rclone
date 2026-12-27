@@ -86,7 +86,7 @@ struct ConnectionFooter: View {
             VStack(alignment: .leading, spacing: 1) {
                 Text(title).font(PDFont.text(11.5, .semibold)).foregroundStyle(Theme.textSecondary)
                 if let h = model.hello, model.isConnected {
-                    Text("pdrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion)")
+                    Text("bsrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion)")
                         .font(PDFont.mono(9, .medium)).foregroundStyle(Theme.textMuted).lineLimit(1)
                 }
             }
@@ -136,7 +136,7 @@ struct StatusBar: View {
             Circle().fill(serviceColor).frame(width: 7, height: 7)
             Text(serviceTitle).font(PDFont.text(11.5, .semibold)).foregroundStyle(Theme.textSecondary).lineLimit(1).layoutPriority(2)
             if showVersions, let h = model.hello, model.isConnected {
-                Text("pdrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion)")
+                Text("bsrcloned \(h.daemonVersion) · rclone \(h.rcloneVersion)")
                     .font(PDFont.mono(10, .medium)).foregroundStyle(Theme.textMuted).lineLimit(1).fixedSize()
             }
             Divider().frame(height: 14)

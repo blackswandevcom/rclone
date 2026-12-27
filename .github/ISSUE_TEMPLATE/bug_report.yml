@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: BlackSwanDev rClone version
-      description: From About, or `pdrclone --version`.
+      description: From About, or `bsrclone --version`.
       placeholder: 1.0.0-beta.1
     validations:
       required: true
@@ -141,7 +141,7 @@ body:
     id: logs
     attributes:
       label: Relevant log lines
-      description: Paste a few lines from the Logs view or `pdrclone logs`. Do not paste tokens or passwords.
+      description: Paste a few lines from the Logs view or `bsrclone logs`. Do not paste tokens or passwords.
       render: text
     validations:
       required: false

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Wraps dist/"BlackSwanDev rClone.app" in a compressed DMG with a drag-to-Applications layout.
+# Wraps dist/"BlackSwanDev-rClone.app" in a compressed DMG with a drag-to-Applications layout.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DIST="$ROOT/dist"
-APP_NAME="BlackSwanDev rClone"
+APP_NAME="BlackSwanDev-rClone"
 APP="$DIST/$APP_NAME.app"
 DMG="$DIST/BlackSwanDev-rClone.dmg"
-VOL="$APP_NAME"
+VOL="BlackSwanDev rClone"
 
 [ -d "$APP" ] || { echo "Build the app first: scripts/build-app.sh" >&2; exit 1; }
 
@@ -20,7 +20,7 @@ cat > "$STAGE/If the app won't open.txt" <<'EOF'
 BlackSwanDev rClone is free and open source, and not yet notarized by Apple.
 After dragging it to Applications, run this once in Terminal:
 
-    xattr -dr com.apple.quarantine "/Applications/BlackSwanDev rClone.app"
+    xattr -dr com.apple.quarantine "/Applications/BlackSwanDev-rClone.app"
 
 Then open it normally.
 EOF

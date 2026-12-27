@@ -24,7 +24,7 @@ func startServer(t *testing.T) (*Server, string) {
 	t.Cleanup(func() { _ = os.RemoveAll(dir) })
 	sock := filepath.Join(dir, "s.sock")
 	if runtime.GOOS == "windows" {
-		sock = `\\.\pipe\pdrclone-test-` + filepath.Base(dir)
+		sock = `\\.\pipe\bsrclone-test-` + filepath.Base(dir)
 	}
 	l, err := ipc.Listen(sock)
 	if err != nil {

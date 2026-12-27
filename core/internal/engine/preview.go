@@ -6,7 +6,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"strings"
 	gosync "sync"
 
 	rfs "github.com/rclone/rclone/fs"
@@ -190,7 +189,7 @@ func walkExcluded(root string, c *filters.Compiled, sampleCap int) (int, []model
 			}
 			return nil
 		}
-		if strings.HasPrefix(rel, filters.ArchiveDir+"/") {
+		if filters.IsArchive(rel) {
 			return nil
 		}
 		fi, _ := d.Info()

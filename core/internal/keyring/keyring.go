@@ -1,6 +1,6 @@
 // Package keyring stores the rclone.conf passphrase in the OS keyring
 // (macOS Keychain, Windows Credential Manager, libsecret) with a 0600 file
-// fallback for tests, demo mode and PDRCLONE_HOME setups.
+// fallback for tests, demo mode and BSRCLONE_HOME setups.
 package keyring
 
 import (

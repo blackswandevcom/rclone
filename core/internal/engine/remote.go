@@ -370,19 +370,25 @@ func (r *Rclone) pruneArchives(ctx context.Context, spec RunSpec) {
 	ctx = accounting.WithStatsGroup(ctx, spec.RunID+"-prune")
 	defer deleteStatsGroup(spec.RunID + "-prune")
 	for _, s := range sides {
-		f, err := rfs.NewFs(ctx, joinFs(s, filters.ArchiveDir))
-		if err != nil {
-			continue
+		for _, dir := range []string{filters.ArchiveDir, filters.OldArchiveDir} {
+			pruneArchive(ctx, s, dir, cut)
 		}
-		entries, err := f.List(ctx, "")
-		if err != nil {
-			continue
-		}
-		for _, e := range entries {
-			if _, ok := e.(rfs.Directory); ok && len(e.Remote()) == 10 && e.Remote() < cut {
-				if err := operations.Purge(ctx, f, e.Remote()); err == nil {
-					rfs.Infof(nil, "Pruned archive %s/%s", filters.ArchiveDir, e.Remote())
-				}
+	}
+}
+
+func pruneArchive(ctx context.Context, side, dir, cut string) {
+	f, err := rfs.NewFs(ctx, joinFs(side, dir))
+	if err != nil {
+		return
+	}
+	entries, err := f.List(ctx, "")
+	if err != nil {
+		return
+	}
+	for _, e := range entries {
+		if _, ok := e.(rfs.Directory); ok && len(e.Remote()) == 10 && e.Remote() < cut {
+			if err := operations.Purge(ctx, f, e.Remote()); err == nil {
+				rfs.Infof(nil, "Pruned archive %s/%s", dir, e.Remote())
 			}
 		}
 	}

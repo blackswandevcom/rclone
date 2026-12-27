@@ -1,4 +1,4 @@
-// Command pdrclone is the command-line client for the pdrcloned daemon.
+// Command bsrclone is the command-line client for the bsrcloned daemon.
 package main
 
 import (
@@ -27,20 +27,20 @@ var g globals
 
 func main() {
 	root := &cobra.Command{
-		Use:           "pdrclone",
+		Use:           "bsrclone",
 		Short:         "Control the BlackSwanDev rClone sync daemon",
 		Version:       version.Version,
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
 	pf := root.PersistentFlags()
-	pf.StringVar(&g.socket, "socket", "", "daemon socket (env PDRCLONE_SOCKET)")
-	pf.StringVar(&g.home, "home", "", "data directory override (env PDRCLONE_HOME)")
+	pf.StringVar(&g.socket, "socket", "", "daemon socket (env BSRCLONE_SOCKET)")
+	pf.StringVar(&g.home, "home", "", "data directory override (env BSRCLONE_HOME)")
 	pf.BoolVar(&g.json, "json", false, "print raw JSON")
 	pf.DurationVar(&g.timeout, "timeout", 2*time.Minute, "request timeout")
 	root.AddCommand(statusCmd(), jobCmd(), accountCmd(), logsCmd(), configCmd(), daemonCmd())
 	if err := root.Execute(); err != nil {
-		fmt.Fprintln(os.Stderr, "pdrclone:", err)
+		fmt.Fprintln(os.Stderr, "bsrclone:", err)
 		os.Exit(1)
 	}
 }
@@ -61,7 +61,7 @@ func connect(ctx context.Context) (*client.Client, error) {
 	}
 	c, err := client.Dial(ctx, s, "cli")
 	if err != nil {
-		return nil, fmt.Errorf("cannot reach the daemon at %s (is it running? try `pdrclone daemon start`): %w", s, err)
+		return nil, fmt.Errorf("cannot reach the daemon at %s (is it running? try `bsrclone daemon start`): %w", s, err)
 	}
 	return c, nil
 }

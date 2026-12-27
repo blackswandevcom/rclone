@@ -1,5 +1,5 @@
 // Package demo provides a network-free simulated engine and seed data for
-// screenshots and the README GIF (pdrcloned --demo).
+// screenshots and the README GIF (bsrcloned --demo).
 package demo
 
 import (

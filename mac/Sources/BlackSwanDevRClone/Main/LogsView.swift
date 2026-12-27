@@ -146,7 +146,7 @@ struct LogsView: View {
 
     private func export(format: String) {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "pdrclone-logs." + (format == "json" ? "json" : "log")
+        panel.nameFieldStringValue = "bsrclone-logs." + (format == "json" ? "json" : "log")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         Task {
             await model.perform { _ = try await $0.call("log.export", LogExportParams(jobId: jobID.isEmpty ? nil : jobID, format: format, dest: url.path), as: PathResult.self, timeout: 120) }
@@ -156,7 +156,7 @@ struct LogsView: View {
 
     private func diagnostics() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "pdrclone-diagnostics.zip"
+        panel.nameFieldStringValue = "bsrclone-diagnostics.zip"
         panel.message = L("Secrets are redacted. Attach this file to a GitHub issue.")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         Task {
