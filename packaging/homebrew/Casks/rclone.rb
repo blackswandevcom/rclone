@@ -18,17 +18,17 @@ cask "rclone" do
   app "BlackSwanDev-rClone.app"
   binary "#{appdir}/BlackSwanDev-rClone.app/Contents/MacOS/bsrclone"
 
-  uninstall quit:      "com.pigmentdev.rclone",
-            launchctl: "com.pigmentdev.rclone.daemon"
+  uninstall quit:      "com.blackswandev.rclone",
+            launchctl: "com.blackswandev.rclone.daemon"
 
   zap trash: [
-    "~/Library/Application Support/PigmentDev rClone",
-    "~/Library/Caches/com.pigmentdev.rclone*",
-    "~/Library/HTTPStorages/com.pigmentdev.rclone*",
-    "~/Library/LaunchAgents/com.pigmentdev.rclone*.plist",
-    "~/Library/Logs/PigmentDev rClone",
-    "~/Library/Preferences/com.pigmentdev.rclone*.plist",
-    "~/Library/Saved Application State/com.pigmentdev.rclone.savedState",
+    "~/Library/Application Support/BlackSwanDev rClone",
+    "~/Library/Caches/com.blackswandev.rclone*",
+    "~/Library/HTTPStorages/com.blackswandev.rclone*",
+    "~/Library/LaunchAgents/com.blackswandev.rclone*.plist",
+    "~/Library/Logs/BlackSwanDev rClone",
+    "~/Library/Preferences/com.blackswandev.rclone*.plist",
+    "~/Library/Saved Application State/com.blackswandev.rclone.savedState",
   ]
 
   caveats <<~EOS

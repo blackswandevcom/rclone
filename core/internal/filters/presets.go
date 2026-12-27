@@ -2,7 +2,11 @@
 // .gitignore, size/age limits) into rclone filters and explains decisions.
 package filters
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/blackswandevcom/rclone/core/internal/names"
+)
 
 // Preset is a named group of rclone filter rules.
 type Preset struct {
@@ -25,20 +29,16 @@ var Presets = []Preset{
 
 // ArchiveDir is the folder (relative to the destination root) holding
 // archived deletions; it is always excluded from syncing.
-const ArchiveDir = ".bsrclone-archive"
-
-// OldArchiveDir is ArchiveDir's name before beta.19. Existing archives keep it
-// until their retention runs out, so it stays excluded and pruned.
-const OldArchiveDir = ".pdrclone-archive"
+const ArchiveDir = names.ArchiveDir
 
 // IsArchive reports whether rel is an archive folder or something inside one.
 func IsArchive(rel string) bool {
 	top, _, _ := strings.Cut(rel, "/")
-	return top == ArchiveDir || top == OldArchiveDir
+	return top == ArchiveDir || top == names.OldArchiveDir
 }
 
 // alwaysRules are applied first and cannot be overridden.
-var alwaysRules = []string{"- /" + ArchiveDir + "/**", "- /" + OldArchiveDir + "/**"}
+var alwaysRules = []string{"- /" + ArchiveDir + "/**", "- /" + names.OldArchiveDir + "/**"}
 
 // IsPreset reports whether id is a known preset.
 func IsPreset(id string) bool {

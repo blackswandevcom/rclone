@@ -8,8 +8,8 @@ import ServiceManagement
 ///  3. Default socket; if unreachable register the bundled LaunchAgent with SMAppService,
 ///     and if that doesn't bring it up, spawn `Contents/MacOS/bsrcloned` as a child process.
 final class DaemonLauncher: @unchecked Sendable {
-    static let agentPlist = "com.pigmentdev.rclone.daemon.plist"
-    static let agentLabel = "com.pigmentdev.rclone.daemon"
+    static let agentPlist = "com.blackswandev.rclone.daemon.plist"
+    static let agentLabel = "com.blackswandev.rclone.daemon"
 
     let socketPath: String
     let demo: Bool

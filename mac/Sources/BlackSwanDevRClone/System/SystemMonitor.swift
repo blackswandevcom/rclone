@@ -35,7 +35,7 @@ final class SystemMonitor {
                 self.schedulePush()
             }
         }
-        pathMonitor.start(queue: DispatchQueue(label: "com.pigmentdev.rclone.path"))
+        pathMonitor.start(queue: DispatchQueue(label: "com.blackswandev.rclone.path"))
 
         refreshPower()
         refreshDisk()

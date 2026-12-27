@@ -7,7 +7,7 @@ import Security
 
 /// Self-updater (same approach as Hush/KeepMeUp; no Sparkle):
 /// reads GitHub Releases for blackswandevcom/rclone, downloads the .zip, verifies its EdDSA (Ed25519)
-/// signature (`.zip.sig`) against `PDRClonePublicEDKey` in Info.plist, checks the code signature identifier,
+/// signature (`.zip.sig`) against `BSRClonePublicEDKey` in Info.plist, checks the code signature identifier,
 /// then swaps the bundle and relaunches.
 @MainActor
 @Observable
@@ -90,7 +90,7 @@ final class Updater {
     }
 
     nonisolated static func verify(_ data: Data, signature: Data) -> Bool {
-        guard let keyText = Bundle.main.object(forInfoDictionaryKey: "PDRClonePublicEDKey") as? String, !keyText.isEmpty,
+        guard let keyText = Bundle.main.object(forInfoDictionaryKey: "BSRClonePublicEDKey") as? String, !keyText.isEmpty,
               let keyData = Data(base64Encoded: keyText),
               let key = try? Curve25519.Signing.PublicKey(rawRepresentation: keyData),
               let text = String(data: signature, encoding: .utf8),
@@ -108,7 +108,7 @@ final class Updater {
             throw UpdateError.message(L("Couldn't unzip the update."))
         }
         let app = work.appendingPathComponent("BlackSwanDev-rClone.app")
-        guard Bundle(url: app)?.bundleIdentifier == "com.pigmentdev.rclone" else {
+        guard Bundle(url: app)?.bundleIdentifier == "com.blackswandev.rclone" else {
             throw UpdateError.message(L("The download doesn't look like BlackSwanDev rClone."))
         }
         guard hasValidSignature(app) else { throw UpdateError.message(L("The update's code signature couldn't be verified.")) }
@@ -140,7 +140,7 @@ final class Updater {
         var code: SecStaticCode?
         guard SecStaticCodeCreateWithPath(app as CFURL, [], &code) == errSecSuccess, let code else { return false }
         var requirement: SecRequirement?
-        guard SecRequirementCreateWithString("identifier \"com.pigmentdev.rclone\"" as CFString, [], &requirement) == errSecSuccess else { return false }
+        guard SecRequirementCreateWithString("identifier \"com.blackswandev.rclone\"" as CFString, [], &requirement) == errSecSuccess else { return false }
         let flags = SecCSFlags(rawValue: kSecCSCheckAllArchitectures | kSecCSStrictValidate | kSecCSCheckNestedCode)
         return SecStaticCodeCheckValidityWithErrors(code, flags, requirement, nil) == errSecSuccess
     }

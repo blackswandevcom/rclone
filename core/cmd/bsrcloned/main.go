@@ -14,6 +14,7 @@ import (
 
 	"github.com/blackswandevcom/rclone/core/internal/daemon"
 	"github.com/blackswandevcom/rclone/core/internal/demo"
+	"github.com/blackswandevcom/rclone/core/internal/legacy"
 	"github.com/blackswandevcom/rclone/core/internal/paths"
 	"github.com/blackswandevcom/rclone/core/internal/platform"
 	"github.com/blackswandevcom/rclone/core/internal/version"
@@ -76,8 +77,8 @@ func run(f flags) error {
 		debug.SetMemoryLimit(int64(f.memoryMB) << 20)
 	}
 	var tmpHome string
-	if f.demo && f.home == "" && os.Getenv("BSRCLONE_HOME") == "" && os.Getenv("PDRCLONE_HOME") == "" {
-		dir, err := os.MkdirTemp("", "pdr-demo")
+	if f.demo && f.home == "" && os.Getenv("BSRCLONE_HOME") == "" {
+		dir, err := os.MkdirTemp("", "bsr-demo")
 		if err != nil {
 			return err
 		}
@@ -90,6 +91,9 @@ func run(f flags) error {
 	}
 	if f.demo && !p.Override {
 		return fmt.Errorf("--demo refuses to use the real data directory; pass --home or unset it")
+	}
+	if err := legacy.Migrate(p); err != nil {
+		return err
 	}
 	opt := daemon.Options{Paths: p, LogLevel: f.logLevel, Demo: f.demo, Stderr: f.verbose, SelfDetect: !f.demo}
 	var eng *demo.Engine

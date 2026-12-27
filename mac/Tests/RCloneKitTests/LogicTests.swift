@@ -43,7 +43,7 @@ final class FramingTests: XCTestCase {
         XCTAssertEqual(DaemonPaths.resolveSocket(environment: ["BSRCLONE_HOME": "/tmp/h"]).path, "/tmp/h/daemon.sock")
         let def = DaemonPaths.resolveSocket(environment: [:])
         XCTAssertFalse(def.overridden)
-        XCTAssertTrue(def.path.hasSuffix("Library/Application Support/PigmentDev rClone/daemon.sock"))
+        XCTAssertTrue(def.path.hasSuffix("Library/Application Support/BlackSwanDev rClone/daemon.sock"))
     }
 }
 

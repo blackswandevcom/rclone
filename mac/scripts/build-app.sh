@@ -34,7 +34,7 @@ if [ -f "$REPO/VERSION" ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $V" "$APP/Contents/Info.plist"
 fi
 if [ -n "${BUILD_NUMBER:-}" ]; then /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"; fi
-if [ -n "${PDRCLONE_PUBLIC_KEY:-}" ]; then /usr/libexec/PlistBuddy -c "Set :PDRClonePublicEDKey $PDRCLONE_PUBLIC_KEY" "$APP/Contents/Info.plist"; fi
+if [ -n "${BSRCLONE_PUBLIC_KEY:-}" ]; then /usr/libexec/PlistBuddy -c "Set :BSRClonePublicEDKey $BSRCLONE_PUBLIC_KEY" "$APP/Contents/Info.plist"; fi
 
 # Fonts (Red Hat, OFL) — registered at launch with CTFontManager.
 cp Resources/Fonts/*.ttf Resources/Fonts/OFL.txt "$APP/Contents/Resources/Fonts/" 2>/dev/null || true
@@ -91,19 +91,19 @@ if [ "${NO_DAEMON:-0}" != "1" ]; then
 fi
 
 # LaunchAgent for SMAppService.agent(plistName:)
-if [ -f "$REPO/core/packaging/macos/com.pigmentdev.rclone.daemon.plist" ]; then
-    cp "$REPO/core/packaging/macos/com.pigmentdev.rclone.daemon.plist" "$APP/Contents/Library/LaunchAgents/"
+if [ -f "$REPO/core/packaging/macos/com.blackswandev.rclone.daemon.plist" ]; then
+    cp "$REPO/core/packaging/macos/com.blackswandev.rclone.daemon.plist" "$APP/Contents/Library/LaunchAgents/"
 else
-    cp Resources/com.pigmentdev.rclone.daemon.plist "$APP/Contents/Library/LaunchAgents/"
+    cp Resources/com.blackswandev.rclone.daemon.plist "$APP/Contents/Library/LaunchAgents/"
 fi
 
 # Sign inside-out: nested executables first, then the bundle (no --deep).
 SIGN="${SIGN_IDENTITY:--}"
 if [ -f "$APP/Contents/MacOS/bsrcloned" ]; then
-    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.daemon --sign "$SIGN" "$APP/Contents/MacOS/bsrcloned"
+    codesign --force --options runtime --timestamp=none --identifier com.blackswandev.rclone.daemon --sign "$SIGN" "$APP/Contents/MacOS/bsrcloned"
 fi
 if [ -f "$APP/Contents/MacOS/bsrclone" ]; then
-    codesign --force --options runtime --timestamp=none --identifier com.pigmentdev.rclone.cli --sign "$SIGN" "$APP/Contents/MacOS/bsrclone"
+    codesign --force --options runtime --timestamp=none --identifier com.blackswandev.rclone.cli --sign "$SIGN" "$APP/Contents/MacOS/bsrclone"
 fi
 codesign --force --options runtime --timestamp=none --entitlements Resources/BlackSwanDevRClone.entitlements --sign "$SIGN" "$APP"
 codesign --verify --strict --verbose=1 "$APP" 2>&1 | tail -1
@@ -112,7 +112,7 @@ cd "$DIST"
 ZIP="BlackSwanDev-rClone.zip"
 rm -f "$ZIP" "$ZIP.sig"
 ditto -c -k --keepParent "$APP_NAME.app" "$ZIP"
-if [ -f "${PDRCLONE_KEY:-$HOME/.config/pdrclone/ed25519.key}" ]; then
+if [ -f "${BSRCLONE_KEY:-$HOME/.config/bsrclone/ed25519.key}" ]; then
     swift "$ROOT/scripts/release-key.swift" sign "$DIST/$ZIP"
 fi
 

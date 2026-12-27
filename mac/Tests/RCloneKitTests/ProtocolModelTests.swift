@@ -12,7 +12,7 @@ final class ProtocolModelTests: XCTestCase {
     }
 
     func testHelloAndDaemonInfo() throws {
-        let h = try roundTrip(HelloResult.self, #"{"daemonVersion":"1.0.0","rcloneVersion":"v1.75.0","protocol":1,"os":"darwin","arch":"arm64","dataDir":"/Users/a/Library/Application Support/PigmentDev rClone","pid":4242,"startedAt":"2026-10-23T08:00:00Z"}"#)
+        let h = try roundTrip(HelloResult.self, #"{"daemonVersion":"1.0.0","rcloneVersion":"v1.75.0","protocol":1,"os":"darwin","arch":"arm64","dataDir":"/Users/a/Library/Application Support/BlackSwanDev rClone","pid":4242,"startedAt":"2026-10-23T08:00:00Z"}"#)
         XCTAssertEqual(h.protocol, 1)
         XCTAssertEqual(h.pid, 4242)
         let i = try roundTrip(DaemonInfo.self, #"{"daemonVersion":"1.0.0","rcloneVersion":"v1.75.0","protocol":1,"os":"darwin","arch":"arm64","dataDir":"/x","pid":1,"startedAt":"2026-10-23T08:00:00Z","jobsRunning":2,"uptimeSec":3600,"rssBytes":31000000,"goroutines":42}"#)

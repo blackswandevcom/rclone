@@ -4,9 +4,9 @@
 Speaks docs/PROTOCOL.md: newline-delimited JSON-RPC 2.0 over a unix socket.
 Stdlib only.
 
-    python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock            # demo data, two jobs syncing
-    python3 mac/Tests/fake_daemon.py --socket /tmp/pdr.sock --idle     # nothing running (RSS measurement)
-    BSRCLONE_SOCKET=/tmp/pdr.sock "mac/dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone"
+    python3 mac/Tests/fake_daemon.py --socket /tmp/bsr.sock            # demo data, two jobs syncing
+    python3 mac/Tests/fake_daemon.py --socket /tmp/bsr.sock --idle     # nothing running (RSS measurement)
+    BSRCLONE_SOCKET=/tmp/bsr.sock "mac/dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone"
 """
 import argparse
 import asyncio

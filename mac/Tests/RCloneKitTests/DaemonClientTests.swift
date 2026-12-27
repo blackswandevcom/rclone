@@ -8,7 +8,7 @@ final class DaemonClientTests: XCTestCase {
     var socketPath = ""
 
     override func setUpWithError() throws {
-        socketPath = "/tmp/pdr-test-\(getpid())-\(Int.random(in: 1000...9999)).sock"
+        socketPath = "/tmp/bsr-test-\(getpid())-\(Int.random(in: 1000...9999)).sock"
         try startDaemon()
     }
 

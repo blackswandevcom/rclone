@@ -6,12 +6,12 @@ The daemon `bsrcloned` and every client (the macOS app, the `bsrclone` CLI) talk
 
 | OS | Endpoint |
 |---|---|
-| macOS | `~/Library/Application Support/PigmentDev rClone/daemon.sock` |
+| macOS | `~/Library/Application Support/BlackSwanDev rClone/daemon.sock` |
 | Linux | `$XDG_RUNTIME_DIR/bsrclone/daemon.sock`, else `~/.local/state/bsrclone/daemon.sock` |
 | Windows | named pipe `\\.\pipe\bsrclone-<username>` |
 
 - Socket file mode `0600`, parent dir `0700`. Override with env `BSRCLONE_SOCKET` or flag `--socket`.
-- Data dir (config, db, logs, bisync workdirs): macOS `~/Library/Application Support/PigmentDev rClone/`, Linux `~/.config/bsrclone/` (data in `~/.local/share/bsrclone/`), Windows `%APPDATA%\PigmentDev rClone\`. Override with env `BSRCLONE_HOME` (everything goes under it; used by tests and demo mode).
+- Data dir (config, db, logs, bisync workdirs): macOS `~/Library/Application Support/BlackSwanDev rClone/`, Linux `~/.config/bsrclone/` (data in `~/.local/share/bsrclone/`), Windows `%APPDATA%\BlackSwanDev rClone\`. Override with env `BSRCLONE_HOME` (everything goes under it; used by tests and demo mode).
 - First message from a client MUST be `hello`. The daemon rejects anything else with error `-32001`.
 
 ## Envelope

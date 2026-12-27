@@ -10,15 +10,13 @@ LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchSe
 
 ./scripts/build-app.sh >/dev/null
 
-osascript -e 'quit app id "com.pigmentdev.rclone"' >/dev/null 2>&1 || true
+osascript -e 'quit app id "com.blackswandev.rclone"' >/dev/null 2>&1 || true
 sleep 1
 pkill -x BlackSwanDevRClone 2>/dev/null || true
-pkill -x PigmentDevRClone 2>/dev/null || true
 pkill -x bsrcloned 2>/dev/null || true
-pkill -x pdrcloned 2>/dev/null || true # its name before beta.19
 for _ in $(seq 1 20); do pgrep -x bsrcloned >/dev/null || pgrep -x BlackSwanDevRClone >/dev/null || break; sleep 0.5; done
 
-rm -rf "$DEST" "/Applications/PigmentDev rClone.app" "/Applications/BlackSwanDev rClone.app" # earlier names
+rm -rf "$DEST"
 ditto "dist/$APP_NAME" "$DEST"
 # A daemon respawned during the copy would keep running the old binary.
 pkill -x bsrcloned 2>/dev/null || true

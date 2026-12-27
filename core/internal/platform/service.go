@@ -8,10 +8,12 @@ import (
 	"path/filepath"
 	"runtime"
 	"text/template"
+
+	"github.com/blackswandevcom/rclone/core/internal/names"
 )
 
 // Label is the launchd label / service identifier.
-const Label = "com.pigmentdev.rclone.daemon"
+const Label = names.Label
 
 // LaunchdPlist renders the per-user LaunchAgent plist for an absolute
 // daemon path.
@@ -110,7 +112,6 @@ func Install(program string) (string, error) {
 		}
 		return p, nil
 	case "linux":
-		removeOldUnit(p)
 		if err := writeFile(p, SystemdUnit(program)); err != nil {
 			return "", err
 		}
@@ -121,12 +122,12 @@ func Install(program string) (string, error) {
 		}
 		return p, nil
 	case "windows":
-		out, err := exec.Command("schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", "PigmentDev rClone daemon", "/TR", fmt.Sprintf(`"%s" run`, program)).CombinedOutput()
+		out, err := exec.Command("schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", names.App+" daemon", "/TR", fmt.Sprintf(`"%s" run`, program)).CombinedOutput()
 		if err != nil {
 			return "", fmt.Errorf("schtasks: %v: %s", err, out)
 		}
-		_ = exec.Command("schtasks", "/Run", "/TN", "PigmentDev rClone daemon").Run()
-		return "task scheduler: PigmentDev rClone daemon", nil
+		_ = exec.Command("schtasks", "/Run", "/TN", names.App+" daemon").Run()
+		return "task scheduler: " + names.App + " daemon", nil
 	}
 	return "", fmt.Errorf("install is not supported on %s", runtime.GOOS)
 }
@@ -143,26 +144,17 @@ func Uninstall() (string, error) {
 		return p, removeIfExists(p)
 	case "linux":
 		_ = exec.Command("systemctl", "--user", "disable", "--now", "bsrcloned.service").Run()
-		removeOldUnit(p)
 		err := removeIfExists(p)
 		_ = exec.Command("systemctl", "--user", "daemon-reload").Run()
 		return p, err
 	case "windows":
-		out, err := exec.Command("schtasks", "/Delete", "/F", "/TN", "PigmentDev rClone daemon").CombinedOutput()
+		out, err := exec.Command("schtasks", "/Delete", "/F", "/TN", names.App+" daemon").CombinedOutput()
 		if err != nil {
 			return "", fmt.Errorf("schtasks: %v: %s", err, out)
 		}
 		return "task scheduler", nil
 	}
 	return "", fmt.Errorf("uninstall is not supported on %s", runtime.GOOS)
-}
-
-// removeOldUnit stops the service under its name before beta.19, so two
-// daemons never run on the same data. unit is the path of the current one.
-func removeOldUnit(unit string) {
-	const old = "pdrcloned.service"
-	_ = exec.Command("systemctl", "--user", "disable", "--now", old).Run()
-	_ = os.Remove(filepath.Join(filepath.Dir(unit), old))
 }
 
 func writeFile(p, content string) error {

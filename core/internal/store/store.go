@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/blackswandevcom/rclone/core/internal/names"
 	_ "modernc.org/sqlite" // registers the "sqlite" driver
 
 	"github.com/blackswandevcom/rclone/core/internal/model"
@@ -48,7 +49,7 @@ type Store struct {
 
 // Open opens (creating) the database in dir.
 func Open(dir string) (*Store, error) {
-	p := filepath.Join(dir, "pdrclone.db")
+	p := filepath.Join(dir, names.Database)
 	q := url.Values{}
 	for _, pr := range []string{"journal_mode(WAL)", "busy_timeout(5000)", "synchronous(NORMAL)", "cache_size(-2000)", "foreign_keys(ON)"} {
 		q.Add("_pragma", pr)

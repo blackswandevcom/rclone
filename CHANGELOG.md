@@ -7,38 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0-beta.20] - 2026-12-27
+
+### Changed
+
+- Data folder on macOS: `~/Library/Application Support/BlackSwanDev rClone/`. Jobs, accounts and settings are kept.
+- macOS asks for the notification and location permissions once more. If you use "Open BlackSwanDev rClone at login", turn it on again in Settings.
+
 ## [1.0.0-beta.19] - 2026-12-27
 
 ### Changed
 
-- The command is now `bsrclone` and the sync service is `bsrcloned` (they were `pdrclone` and `pdrcloned`). Scripts that call `pdrclone` need the new name.
-- The app file is now `BlackSwanDev-rClone.app`, without a space. Delete the old `BlackSwanDev rClone.app` from Applications after installing this version.
-- Homebrew: `brew install amirhp-com/tap/bsrclone` replaces `pdrclone`. The Linux packages are named `bsrclone` and replace `pdrclone`. On Linux, run `bsrclone daemon install` once to switch the service.
-- Archived deletions go to `.bsrclone-archive`. Existing `.pdrclone-archive` folders are still never synced, and are cleaned up after the same number of days.
-- If several computers share one cloud folder, update all of them: older versions do not know the new archive folder and would sync it.
-- Jobs, accounts and settings are kept. `PDRCLONE_HOME`, `PDRCLONE_SOCKET` and `pdrclone://` links still work.
+- The command is `bsrclone` and the sync service is `bsrcloned`.
+- The app file is `BlackSwanDev-rClone.app`.
+- Archived deletions go to `.bsrclone-archive`.
 
 ## [1.0.0-beta.18] - 2026-12-27
 
 ### Changed
 
-- The website, documentation and help moved to [blackswandev.com/rclone](https://blackswandev.com/rclone/). The links in Settings, in the account form and in the Homebrew packages open the new pages.
-- Support and security reports now go to support@blackswandev.com.
-- Homebrew packages moved to `amirhp-com/tap`: `brew install --cask amirhp-com/tap/rclone` for the app, `brew install amirhp-com/tap/pdrclone` for the CLI.
+- Website, documentation and help: [blackswandev.com/rclone](https://blackswandev.com/rclone/).
+- Support and security reports: support@blackswandev.com.
+- Homebrew: `brew install --cask amirhp-com/tap/rclone` for the app, `brew install amirhp-com/tap/bsrclone` for the CLI.
 
 ## [1.0.0-beta.17] - 2026-12-27
 
 ### Fixed
 
-- The logo in the window's title bar now says BlackSwanDev rClone. beta.16 still showed the old name there.
+- The logo in the window's title bar.
 
 ## [1.0.0-beta.16] - 2026-12-27
 
 ### Changed
 
-- The app is now called **BlackSwanDev rClone** and the project lives at `blackswandevcom/rclone`. Your jobs, accounts and settings are kept: the data folder, bundle identifier and Keychain service did not change.
-- The Homebrew taps are now `blackswandevcom/gui` and `blackswandevcom/cli`.
-- Updating from beta.15 or earlier: quit the old app, install this version from the DMG, then delete "PigmentDev rClone" from Applications. The built-in updater of older versions doesn't find this release because the project moved.
+- The project lives at `blackswandevcom/rclone`.
 
 ## [1.0.0-beta.15] - 2026-12-19
 
@@ -157,7 +159,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - rclone updated to v1.75.2.
 - Smaller sidebar icons with more room before the titles.
 - The app is English only; the language setting is removed.
-- The CLI Homebrew formula is now `pigment-dev/cli/pdrclone`.
 
 ## [1.0.0-beta.2] - 2026-10-23
 
@@ -177,7 +178,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- The Homebrew cask now finds the `pdrclone` CLI inside the app.
+- The Homebrew cask now finds the `bsrclone` CLI inside the app.
 - The background service is re-registered after an app update, so launchd starts the new daemon.
 - Removing an account is now written to the log.
 
@@ -186,18 +187,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - macOS app (macOS 14+, Apple Silicon first) with a menu bar popover and a main window: Dashboard, Jobs, Accounts, Action Center, Logs and Settings. Liquid Glass on macOS 26+, translucent material fallback on 14 and 15.
-- `pdrcloned` background daemon with rclone embedded as a Go library, running as a LaunchAgent on macOS, a systemd user unit on Linux and a service on Windows.
-- `pdrclone` command-line tool for macOS, Linux and Windows: `status`, `job list|run|pause|resume|dry-run|resync`, `account list|add|test`, `logs -f`, `config export|import`, `daemon start|stop|install`, and `--json` output.
+- `bsrcloned` background daemon with rclone embedded as a Go library, running as a LaunchAgent on macOS, a systemd user unit on Linux and a service on Windows.
+- `bsrclone` command-line tool for macOS, Linux and Windows: `status`, `job list|run|pause|resume|dry-run|resync`, `account list|add|test`, `logs -f`, `config export|import`, `daemon start|stop|install`, and `--json` output.
 - Providers: Google Drive (including Shared Drives), OneDrive Personal, Business and SharePoint, Dropbox, Box, pCloud, S3-compatible storage, Backblaze B2, Azure Blob, Google Cloud Storage, SFTP, FTP/FTPS, WebDAV/Nextcloud, Mega, Proton Drive and local/NAS folders.
 - In-app OAuth sign-in with rclone's default client IDs, and support for your own OAuth client ID and secret.
-- Sync jobs with upload, download and two-way (rclone `bisync`) directions; mirror, archive (`.pdrclone-archive/<date>` with retention) and never-delete policies; conflict policies newer, keep both, prefer local, prefer remote and ask.
+- Sync jobs with upload, download and two-way (rclone `bisync`) directions; mirror, archive (`.bsrclone-archive/<date>` with retention) and never-delete policies; conflict policies newer, keep both, prefer local, prefer remote and ask.
 - Triggers: on change with debounce, every N minutes, daily, weekly, cron, on wake or login, and manual. Several triggers per job.
 - Safety guards: dry-run preview before the first run, max-delete guard (default 25%), checksum compare, min-age skip, pre-flight checks, guided baseline for two-way jobs.
 - Exclusion presets (VCS, IDE and agents, dependencies, build output, OS junk, caches, dot-folders, dot-files), custom rules, include overrides, `.nosync` marker, `.gitignore` support, live preview with "why excluded".
 - Network and power rules: cellular and expensive networks, Wi-Fi allow and deny lists, Ethernet only, VPN toggle, bandwidth limits with a weekly timetable, TPS limit, battery and Low Power Mode rules, low disk space pause, proxy, offline queue.
 - Action Center with Running, Needs attention, Waiting and Recent sections; notifications with quiet hours; searchable logs with export; "why didn't this file sync?"; redacted diagnostics bundle.
 - Google Drive Dedupe tool for cleaning up `(1)` duplicates.
-- First-run wizard, Shortcuts actions, and a `pdrclone://` URL scheme.
+- First-run wizard, Shortcuts actions, and a `bsrclone://` URL scheme.
 - Encrypted rclone config with its passphrase in the macOS Keychain (Secret Service on Linux, Credential Manager on Windows).
 - Sparkle updates signed with the project's own EdDSA key; Homebrew cask and CLI formula.
 - Documentation at https://blackswandev.com/rclone/docs/.

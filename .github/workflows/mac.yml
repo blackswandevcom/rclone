@@ -46,13 +46,13 @@ jobs:
           UNIVERSAL: "1"
           NO_DMG: "1"
           BUILD_NUMBER: ${{ github.run_number }}
-          PDRCLONE_PUBLIC_KEY: ${{ vars.PDRCLONE_PUBLIC_KEY }}
-          PDRCLONE_KEY_B64: ${{ secrets.PDRCLONE_KEY_B64 }}
+          BSRCLONE_PUBLIC_KEY: ${{ vars.BSRCLONE_PUBLIC_KEY }}
+          BSRCLONE_KEY_B64: ${{ secrets.BSRCLONE_KEY_B64 }}
         run: |
-          if [ -n "$PDRCLONE_KEY_B64" ]; then
-            mkdir -p ~/.config/pdrclone
-            printf '%s' "$PDRCLONE_KEY_B64" > ~/.config/pdrclone/ed25519.key
-            chmod 600 ~/.config/pdrclone/ed25519.key
+          if [ -n "$BSRCLONE_KEY_B64" ]; then
+            mkdir -p ~/.config/bsrclone
+            printf '%s' "$BSRCLONE_KEY_B64" > ~/.config/bsrclone/ed25519.key
+            chmod 600 ~/.config/bsrclone/ed25519.key
           fi
           ./scripts/build-app.sh
 
@@ -61,9 +61,9 @@ jobs:
 
       - name: Smoke test against the fake daemon
         run: |
-          python3 Tests/fake_daemon.py --socket /tmp/pdr-ci.sock --idle &
+          python3 Tests/fake_daemon.py --socket /tmp/bsr-ci.sock --idle &
           sleep 2
-          BSRCLONE_SOCKET=/tmp/pdr-ci.sock "dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone" &
+          BSRCLONE_SOCKET=/tmp/bsr-ci.sock "dist/BlackSwanDev-rClone.app/Contents/MacOS/BlackSwanDevRClone" &
           APP=$!
           sleep 8
           kill -0 $APP

@@ -50,7 +50,7 @@ archives:
       - README.md
       - src: packaging/linux/bsrcloned.service
         strip_parent: true
-      - src: packaging/macos/com.pigmentdev.rclone.daemon.plist
+      - src: packaging/macos/com.blackswandev.rclone.daemon.plist
         strip_parent: true
 
 nfpms:
@@ -64,10 +64,6 @@ nfpms:
     license: MIT
     formats: [deb, rpm]
     bindir: /usr/bin
-    # The package was called pdrclone before beta.19.
-    replaces: [pdrclone]
-    conflicts: [pdrclone]
-    provides: [pdrclone]
     contents:
       - src: packaging/linux/bsrcloned.service
         dst: /usr/lib/systemd/user/bsrcloned.service

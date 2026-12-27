@@ -13,10 +13,12 @@ import (
 	"strings"
 
 	gokeyring "github.com/zalando/go-keyring"
+
+	"github.com/blackswandevcom/rclone/core/internal/names"
 )
 
 // Service is the keyring service name.
-const Service = "PigmentDev rClone"
+const Service = names.App
 
 const account = "rclone.conf"
 
@@ -36,6 +38,17 @@ func (s Source) Passphrase() (string, string, error) {
 			return pw, "os keyring", nil
 		}
 		if errors.Is(err, gokeyring.ErrNotFound) {
+			// Early betas stored it under another service name.
+			if old, oerr := gokeyring.Get(names.OldApp, account); oerr == nil && old != "" {
+				if gokeyring.Set(Service, account, old) == nil {
+					if got, gerr := gokeyring.Get(Service, account); gerr == nil && got == old {
+						_ = gokeyring.Delete(names.OldApp, account)
+					}
+				}
+				return old, "os keyring", nil
+			} else if oerr != nil && !errors.Is(oerr, gokeyring.ErrNotFound) {
+				return "", "", fmt.Errorf("os keyring unavailable: %w", oerr)
+			}
 			if _, ferr := os.Stat(filepath.Join(s.Dir, ".conf-key")); ferr == nil {
 				return s.fromFile() // previously fell back to the file
 			}

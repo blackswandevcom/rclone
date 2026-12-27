@@ -150,7 +150,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 @MainActor
 enum DeepLink {
     static func handle(_ url: URL) {
-        guard url.scheme == "bsrclone" || url.scheme == "pdrclone" else { return }
+        guard url.scheme == "bsrclone" else { return }
         let r = AppEnvironment.shared.router
         let host = url.host ?? ""
         let parts = url.pathComponents.filter { $0 != "/" }

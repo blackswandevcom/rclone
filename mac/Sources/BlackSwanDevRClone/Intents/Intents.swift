@@ -81,7 +81,7 @@ struct JobStatusIntent: AppIntent {
     }
 }
 
-struct PDRCloneShortcuts: AppShortcutsProvider {
+struct BSRCloneShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(intent: RunJobIntent(), phrases: ["Run \(\.$job) in \(.applicationName)", "Sync \(\.$job) with \(.applicationName)"],
                     shortTitle: "Run Job", systemImageName: "arrow.triangle.2.circlepath")

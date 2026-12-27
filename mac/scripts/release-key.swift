@@ -1,15 +1,15 @@
 // EdDSA (Ed25519) release signing for the built-in updater (same scheme as Hush/KeepMeUp).
-//   swift scripts/release-key.swift generate        # creates the private key, prints the public key for Info.plist (PDRClonePublicEDKey)
+//   swift scripts/release-key.swift generate        # creates the private key, prints the public key for Info.plist (BSRClonePublicEDKey)
 //   swift scripts/release-key.swift public          # prints the public key
 //   swift scripts/release-key.swift sign <file>     # writes <file>.sig (base64 signature)
 //   swift scripts/release-key.swift verify <file> <base64-public-key>
-// Key path: $PDRCLONE_KEY or ~/.config/pdrclone/ed25519.key. In CI pass the key via the PDRCLONE_KEY_B64 secret.
+// Key path: $BSRCLONE_KEY or ~/.config/bsrclone/ed25519.key. In CI pass the key via the BSRCLONE_KEY_B64 secret.
 import CryptoKit
 import Foundation
 
 let env = ProcessInfo.processInfo.environment
-let keyPath = env["PDRCLONE_KEY"]
-    ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/pdrclone/ed25519.key").path
+let keyPath = env["BSRCLONE_KEY"]
+    ?? FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".config/bsrclone/ed25519.key").path
 
 func fail(_ message: String) -> Never {
     FileHandle.standardError.write(Data((message + "\n").utf8))
@@ -17,7 +17,7 @@ func fail(_ message: String) -> Never {
 }
 
 func loadKey() -> Curve25519.Signing.PrivateKey {
-    let text = env["PDRCLONE_KEY_B64"] ?? (try? String(contentsOfFile: keyPath, encoding: .utf8))
+    let text = env["BSRCLONE_KEY_B64"] ?? (try? String(contentsOfFile: keyPath, encoding: .utf8))
     guard let text, let raw = Data(base64Encoded: text.trimmingCharacters(in: .whitespacesAndNewlines)),
           let key = try? Curve25519.Signing.PrivateKey(rawRepresentation: raw) else {
         fail("No signing key at \(keyPath). Run: swift scripts/release-key.swift generate")

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/names"
 )
 
 func compile(t *testing.T, f model.Filters, root string) *Compiled {
@@ -83,7 +84,7 @@ func TestIncludeOverridesPreset(t *testing.T) {
 
 func TestArchiveAlwaysExcluded(t *testing.T) {
 	c := compile(t, model.Filters{Rules: []model.Rule{{Kind: "include", Pattern: "**"}}}, "")
-	for _, dir := range []string{ArchiveDir, OldArchiveDir} {
+	for _, dir := range []string{ArchiveDir, names.OldArchiveDir} {
 		if ok, _ := c.Explain("", dir+"/2026-01-01/a.txt"); ok {
 			t.Errorf("%s must never sync", dir)
 		}

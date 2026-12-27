@@ -7,7 +7,7 @@ public final class UnixSocketConnection: @unchecked Sendable {
     public let lines: AsyncStream<Data>
     private let continuation: AsyncStream<Data>.Continuation
     private let fd: Int32
-    private let queue = DispatchQueue(label: "com.pigmentdev.rclone.socket")
+    private let queue = DispatchQueue(label: "com.blackswandev.rclone.socket")
     private var source: DispatchSourceRead?
     private var framer = NDJSONFramer()
     private var closed = false

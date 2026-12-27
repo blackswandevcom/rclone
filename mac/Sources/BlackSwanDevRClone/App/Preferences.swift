@@ -34,7 +34,16 @@ final class Prefs {
     var ssidDeny: [String] { didSet { d.set(ssidDeny, forKey: "ssidDeny") } }
     var globalRules: [String] { didSet { d.set(globalRules, forKey: "globalRules") } }
 
+    /// Carries the preferences of early betas (stored under another app id) over, once.
+    private static func importEarlyBetaPreferences(into d: UserDefaults) {
+        let old = "com.pigmentdev.rclone"
+        guard let values = d.persistentDomain(forName: old) else { return }
+        for (key, value) in values where d.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "")?[key] == nil { d.set(value, forKey: key) }
+        d.removePersistentDomain(forName: old)
+    }
+
     init() {
+        if !CommandLine.arguments.contains("--demo") { Self.importEarlyBetaPreferences(into: d) }
         d.register(defaults: [
             "showInDock": true, "showMenuBarIcon": true, "menuBarText": "none", "appearance": "system", "language": "system",
             "startMinimised": false, "autoCheckUpdates": true, "updateChannel": "stable", "onboarded": false,

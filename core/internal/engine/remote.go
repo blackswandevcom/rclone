@@ -22,6 +22,7 @@ import (
 
 	"github.com/blackswandevcom/rclone/core/internal/filters"
 	"github.com/blackswandevcom/rclone/core/internal/model"
+	"github.com/blackswandevcom/rclone/core/internal/names"
 )
 
 // fsFor returns the fs string: remote "" means the local filesystem.
@@ -370,7 +371,7 @@ func (r *Rclone) pruneArchives(ctx context.Context, spec RunSpec) {
 	ctx = accounting.WithStatsGroup(ctx, spec.RunID+"-prune")
 	defer deleteStatsGroup(spec.RunID + "-prune")
 	for _, s := range sides {
-		for _, dir := range []string{filters.ArchiveDir, filters.OldArchiveDir} {
+		for _, dir := range []string{filters.ArchiveDir, names.OldArchiveDir} {
 			pruneArchive(ctx, s, dir, cut)
 		}
 	}

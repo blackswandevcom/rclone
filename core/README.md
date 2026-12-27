@@ -53,12 +53,12 @@ bisync state-file guard, and an end-to-end JSON-RPC session over a real socket.
 
 ```sh
 go run ./cmd/bsrcloned run -v                       # real daemon, default data dir
-go run ./cmd/bsrcloned --demo --socket /tmp/pdr.sock  # demo mode (see below)
-go run ./cmd/bsrclone --socket /tmp/pdr.sock status
+go run ./cmd/bsrcloned --demo --socket /tmp/bsr.sock  # demo mode (see below)
+go run ./cmd/bsrclone --socket /tmp/bsr.sock status
 ```
 
-Data dir: macOS `~/Library/Application Support/PigmentDev rClone/`, Linux
-`~/.config/bsrclone/` + `~/.local/share/bsrclone/`, Windows `%APPDATA%\PigmentDev rClone\`.
+Data dir: macOS `~/Library/Application Support/BlackSwanDev rClone/`, Linux
+`~/.config/bsrclone/` + `~/.local/share/bsrclone/`, Windows `%APPDATA%\BlackSwanDev rClone\`.
 `BSRCLONE_HOME` (or `--home`) puts everything, including the socket, in one folder
 and stores the rclone.conf key in a 0600 file there instead of the keyring.
 
@@ -75,9 +75,9 @@ is ignored so the "waiting" job stays put for screenshots.
 
 ### Service install
 
-`bsrcloned install` writes `~/Library/LaunchAgents/com.pigmentdev.rclone.daemon.plist`
+`bsrcloned install` writes `~/Library/LaunchAgents/com.blackswandev.rclone.daemon.plist`
 (macOS), a systemd user unit (Linux), or a logon task (Windows). The Mac app instead
-registers `packaging/macos/com.pigmentdev.rclone.daemon.plist` with `SMAppService`
+registers `packaging/macos/com.blackswandev.rclone.daemon.plist` with `SMAppService`
 from `Contents/Library/LaunchAgents/` (BundleProgram `Contents/MacOS/bsrcloned`).
 
 ## How syncs map to rclone

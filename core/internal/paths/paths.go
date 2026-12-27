@@ -8,10 +8,9 @@ import (
 	"os/user"
 	"path/filepath"
 	"runtime"
-)
 
-// AppName is the human-facing directory name used on macOS and Windows.
-const AppName = "PigmentDev rClone"
+	"github.com/blackswandevcom/rclone/core/internal/names"
+)
 
 // Paths are the resolved locations used by the daemon.
 type Paths struct {
@@ -25,10 +24,10 @@ type Paths struct {
 // BSRCLONE_SOCKET / socket (flag). Empty arguments mean "not given".
 func Resolve(home, socket string) (Paths, error) {
 	if home == "" {
-		home = env("BSRCLONE_HOME", "PDRCLONE_HOME")
+		home = os.Getenv("BSRCLONE_HOME")
 	}
 	if socket == "" {
-		socket = env("BSRCLONE_SOCKET", "PDRCLONE_SOCKET")
+		socket = os.Getenv("BSRCLONE_SOCKET")
 	}
 	var p Paths
 	if home != "" {
@@ -48,26 +47,6 @@ func Resolve(home, socket string) (Paths, error) {
 		p.Socket = socket
 	}
 	return p, nil
-}
-
-// env reads name, falling back to the variable's name before beta.19.
-func env(name, old string) string {
-	if v := os.Getenv(name); v != "" {
-		return v
-	}
-	return os.Getenv(old)
-}
-
-// dirIn returns base/bsrclone, or base/pdrclone (the name before beta.19)
-// when only that one exists, so an upgrade keeps its jobs and accounts.
-func dirIn(base string) string {
-	dir, old := filepath.Join(base, "bsrclone"), filepath.Join(base, "pdrclone")
-	if _, err := os.Stat(dir); os.IsNotExist(err) {
-		if fi, err := os.Stat(old); err == nil && fi.IsDir() {
-			return old
-		}
-	}
-	return dir
 }
 
 // Ensure creates the directories with 0700 permissions.
@@ -107,14 +86,14 @@ func osDefaults() (Paths, error) {
 	}
 	switch runtime.GOOS {
 	case "darwin":
-		d := filepath.Join(home, "Library", "Application Support", AppName)
+		d := filepath.Join(home, "Library", "Application Support", names.App)
 		return Paths{ConfigDir: d, DataDir: d, Socket: filepath.Join(d, "daemon.sock")}, nil
 	case "windows":
 		appData := os.Getenv("APPDATA")
 		if appData == "" {
 			appData = filepath.Join(home, "AppData", "Roaming")
 		}
-		d := filepath.Join(appData, AppName)
+		d := filepath.Join(appData, names.App)
 		return Paths{ConfigDir: d, DataDir: d, Socket: pipeName()}, nil
 	default:
 		cfg := os.Getenv("XDG_CONFIG_HOME")
@@ -129,6 +108,6 @@ func osDefaults() (Paths, error) {
 		if rt := os.Getenv("XDG_RUNTIME_DIR"); rt != "" {
 			sock = filepath.Join(rt, "bsrclone", "daemon.sock")
 		}
-		return Paths{ConfigDir: dirIn(cfg), DataDir: dirIn(data), Socket: sock}, nil
+		return Paths{ConfigDir: filepath.Join(cfg, names.Command), DataDir: filepath.Join(data, names.Command), Socket: sock}, nil
 	}
 }

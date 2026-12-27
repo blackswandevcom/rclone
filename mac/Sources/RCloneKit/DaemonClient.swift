@@ -189,15 +189,15 @@ public actor DaemonClient {
 public enum DaemonPaths {
     public static var appSupport: URL {
         FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/PigmentDev rClone", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/BlackSwanDev rClone", isDirectory: true)
     }
 
     public static var defaultSocket: String { appSupport.appendingPathComponent("daemon.sock").path }
 
     /// `BSRCLONE_SOCKET` wins, then `BSRCLONE_HOME/daemon.sock`, then the default.
     public static func resolveSocket(environment: [String: String] = ProcessInfo.processInfo.environment) -> (path: String, overridden: Bool) {
-        if let s = environment["BSRCLONE_SOCKET"] ?? environment["PDRCLONE_SOCKET"], !s.isEmpty { return ((s as NSString).expandingTildeInPath, true) }
-        if let h = environment["BSRCLONE_HOME"] ?? environment["PDRCLONE_HOME"], !h.isEmpty {
+        if let s = environment["BSRCLONE_SOCKET"], !s.isEmpty { return ((s as NSString).expandingTildeInPath, true) }
+        if let h = environment["BSRCLONE_HOME"], !h.isEmpty {
             return (((h as NSString).expandingTildeInPath as NSString).appendingPathComponent("daemon.sock"), true)
         }
         return (defaultSocket, false)
