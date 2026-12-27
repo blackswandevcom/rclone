@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The app file is now `BlackSwanDev-rClone.app`, without a space. Delete the old `BlackSwanDev rClone.app` from Applications after installing this version.
 - Homebrew: `brew install amirhp-com/tap/bsrclone` replaces `pdrclone`. The Linux packages are named `bsrclone` and replace `pdrclone`. On Linux, run `bsrclone daemon install` once to switch the service.
 - Archived deletions go to `.bsrclone-archive`. Existing `.pdrclone-archive` folders are still never synced, and are cleaned up after the same number of days.
+- If several computers share one cloud folder, update all of them: older versions do not know the new archive folder and would sync it.
 - Jobs, accounts and settings are kept. `PDRCLONE_HOME`, `PDRCLONE_SOCKET` and `pdrclone://` links still work.
 
 ## [1.0.0-beta.18] - 2026-12-27
